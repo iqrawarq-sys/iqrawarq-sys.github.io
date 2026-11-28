@@ -6,14 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' https://everyayah.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>المصحف المعلِّم — أكاديمية اقرأ وارق</title>
-<meta name="description" content="المصحف المعلِّم من أكاديمية اقرأ وارق: مصحف المدينة برواية حفص، بصوت الشيخ محمود خليل الحصري في المصحف المعلّم، مع تكرار الآيات للحفظ، ووضع التسميع، والورد اليومي، ومواقيت الصلاة. مجانًا للجميع.">
+<meta name="description" content="المصحف المعلِّم من أكاديمية اقرأ وارق: مصحف المدينة برواية حفص، بأصوات الشيخ الحصري والمنشاوي في المصحف المعلّم ونخبة من القرّاء، مع التفسير ومعاني الكلمات والإعراب والترجمة الإنجليزية، مع تكرار الآيات للحفظ، ووضع التسميع، والورد اليومي، ومواقيت الصلاة. مجانًا للجميع.">
 <link rel="canonical" href="https://iqrawarq.com/mushaf.html">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iqrawarq.com/mushaf.html">
 <meta property="og:title" content="المصحف المعلِّم — اقرأ وارق">
-<meta property="og:description" content="اقرأ واستمع واحفظ بصوت الحصري المعلّم، مع التكرار للحفظ والورد اليومي — مجانًا.">
+<meta property="og:description" content="اقرأ واستمع واحفظ مع المصحف المعلّم للحصري والمنشاوي، مع التكرار للحفظ والورد اليومي — مجانًا.">
 <meta property="og:locale" content="ar_OM">
 <meta property="og:image" content="https://iqrawarq.com/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -131,6 +131,91 @@ header::after{inset:auto 0 0;height:3px}
 /* وضع التسميع */
 .hide .ay:not(.show) .w{filter:blur(7px);opacity:.55}
 .hide .ay:not(.show){user-select:none}
+
+/* ===== قوائم الاختيار بخط المصحف ===== */
+.qf{font-family:var(--f-q);font-weight:400}
+.sel-hidden{display:none!important}
+.pick{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border-radius:12px;border:1.5px solid var(--gold);background:var(--paper);color:var(--ink);cursor:pointer;font:700 15px/1.3 var(--f-body);max-width:100%}
+.pick .pk-l{color:var(--soft);font-size:13px;font-weight:700}
+.pick .pk-v{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick .pk-v.qf{font-size:21px;line-height:1.5;padding-top:2px}
+.pick .pk-c{width:12px;height:8px;flex:none;color:var(--gold)}
+.pick:hover{background:light-dark(#fff6dc,#163528)}
+.player .pick-rec{background:#f3dc98;color:#0a2a20;border-color:#f3dc98;min-height:44px}
+.player .pick-rec .pk-c{color:#0a2a20}
+.player .sel{background-color:#0f3a2d;color:#fff;border-color:#c9a24a;font-size:15px}
+.player label{color:#f3dc98;font-size:14px}
+body.noscroll{overflow:hidden}
+.sheet{position:fixed;inset:0;z-index:60;background:#0008;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex;animation:fade .15s ease}
+@keyframes fade{from{opacity:0}}
+.sh-box{width:min(100%,620px);max-height:min(82vh,760px);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -20px 50px #0007;border-top:3px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:700px){.sheet{align-items:center}.sh-box{border-radius:20px;border:2px solid var(--gold)}}
+.sh-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px}
+.sh-head b{font-family:var(--f-head);font-size:20px;color:var(--green2)}
+.sh-x{width:44px;height:44px;border:0;border-radius:12px;background:var(--bg);font-size:26px;cursor:pointer;color:var(--ink)}
+.sh-find{display:block;padding:4px 16px 8px}.sh-find[hidden]{display:none}
+.sh-find input{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:6px 14px;font-size:16px}
+.sh-list{overflow-y:auto;overscroll-behavior:contain;padding:4px 10px 14px}
+.sh-list{flex:1 1 auto;min-height:0}.sh-list.grid{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}.grid .sh-it{width:calc(50% - 4px);flex:none}@media(min-width:620px){.grid .sh-it{width:calc(33.33% - 6px)}}
+.sh-g{font:700 14px var(--f-head);color:var(--gold);padding:12px 8px 4px;grid-column:1/-1}
+.sh-it{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;width:100%;min-height:52px;padding:6px 12px;border:1px solid transparent;border-radius:12px;background:none;cursor:pointer;text-align:start;color:inherit}
+.sh-it:hover,.sh-it:focus-visible{background:var(--bg);border-color:var(--line)}
+.sh-it[aria-selected=true]{background:light-dark(#0f4c3a,#1d6b52);color:#fff8e1;border-color:var(--gold)}
+.sh-it[aria-selected=true] .mt{color:#f3dc98}
+.sh-it .no{display:grid;place-items:center;min-width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);font:700 14px var(--f-head)}
+.sh-it .nm{font-size:16px;font-weight:700}
+.sh-it .nm.qf{font-size:24px;line-height:1.6}
+.sh-it .mt{font-size:13px;color:var(--soft)}
+.grid .sh-it{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:4px 10px;border-color:var(--line);padding:10px 12px}
+.grid .sh-it .mt{flex-basis:100%;font-size:19px;line-height:1.8;color:inherit;opacity:.85}
+.sh-list:not(.grid) .sh-it .nm:only-child{grid-column:1/-1}
+.sh-list:not(.grid) .sh-it .nm:first-child{grid-column:1/3}
+/* ===== لوحة التفسير ===== */
+.tf{position:fixed;z-index:45;inset:auto 0 0;height:min(78vh,720px);display:none;flex-direction:column;background:var(--paper);color:var(--ink);border-top:3px solid var(--gold);border-radius:20px 20px 0 0;box-shadow:0 -20px 50px #0007;padding-bottom:env(safe-area-inset-bottom)}
+.tf.open{display:flex;animation:up .2s ease}
+@media(min-width:1100px){.tf{inset:calc(var(--hh,90px) + 10px) auto 96px 14px;width:440px;height:auto;border:2px solid var(--gold);border-radius:18px}}
+@media(max-width:1099px){body.tf-on .player{display:none}}
+.tf-head{display:flex;align-items:center;gap:6px;padding:10px 12px 4px}
+.tf-t{flex:1;font:700 16px/1.4 var(--f-head);color:var(--green2)}
+.tf-b{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:24px;display:grid;place-items:center}
+.tf-b svg{width:22px;height:22px}
+.tf-ay{margin:0 14px;padding:6px 12px;font-size:22px;line-height:2;background:var(--page);color:#1f2a25;border-radius:12px;border:1px solid #e3d2a8;max-height:7.5em;overflow:auto}
+.tabs{display:flex;gap:6px;padding:10px 12px 6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:42px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px var(--f-body);cursor:pointer}
+.tab[aria-selected=true]{background:#0f4c3a;color:#fff8e1;border-color:var(--gold)}
+.tf-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 10px;font-size:17px;line-height:2}
+.tf-body p{margin:0 0 .7em}
+.tf-body p.en{font:17px/1.75 Georgia,"Times New Roman",serif;text-align:left}
+.tf-body .fns{margin-top:8px;font-size:15px;color:var(--soft)}
+.tf-body .fns summary{cursor:pointer;font-weight:700;min-height:40px}
+.tf-body .fn{color:var(--gold);font-size:.75em}
+.tf-body .tq{font-family:var(--f-naskh);font-weight:700;color:var(--green2)}
+.tf-body .tn{display:inline-block;padding:0 8px;margin-inline-end:4px;border-radius:999px;background:var(--bg);border:1px solid var(--gold);font:700 14px/1.9 var(--f-head);color:var(--gold)}
+.tf-body .rng{font:700 14px var(--f-head);color:var(--gold);margin-bottom:6px}
+.tf-body .empty,.tf-body .loading{color:var(--soft);padding:16px 0}
+.gh{margin:0}
+.gh dt{font-size:25px;line-height:1.8;color:var(--green2);margin-top:6px}
+.gh dd{margin:0 0 6px;padding-inline-start:14px;border-inline-start:3px solid var(--goldl)}
+.gh dd p{margin:0}
+.tf-src{margin:0;padding:8px 16px 12px;font-size:13px;line-height:1.6;color:var(--soft);border-top:1px solid var(--line)}
+.pop .acts button.pri{flex-basis:100%;background:#0f4c3a;color:#fff8e1;border-color:var(--gold)}
+.pop .acts button.pri svg{color:#f3dc98}
+/* ===== اسم السورة داخل إطاره تمامًا ===== */
+.sbanner{line-height:1.9;padding-block:.05em;overflow:visible}
+.pg .ln.lh .sbanner{height:2.6em;min-height:0;margin:.04em 0;padding:0 3em .12em;font-size:.76em;line-height:1}
+.sbanner{min-height:2.3em;line-height:1;padding-bottom:.1em}
+#topSurah{font-family:var(--f-q);font-weight:400;font-size:1.25em;line-height:1.5}
+/* العرض المطابق لمصحف المدينة: ١٥ سطرًا */
+.qtext.pg{line-height:2.05;text-align:justify;text-align-last:justify;word-spacing:0}
+.pg .ln{white-space:nowrap;overflow:hidden;text-align:justify;text-align-last:justify;min-height:2.05em}
+.pg .ln.c{text-align:center;text-align-last:center}
+.pg .ln.lh{display:flex;align-items:center;min-height:2.05em}
+.pg .ln.lh .sbanner{flex:1}
+.pg .basm{text-align:center;text-align-last:center;margin:0}
+.pg .ay{padding:0;border-radius:4px}
+@media(max-width:600px){.mframe:has(.pg){padding-inline:8px}}
 .loading,.err{text-align:center;padding:60px 10px;font-family:var(--f-body);font-size:17px;color:#6b6a5e}
 .spin{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;border:4px solid #e3d2a8;border-top-color:#b38a2e;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -334,9 +419,9 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
 <main id="top">
 <section class="mhero">
   <h1>المصحف المعلِّم</h1>
-  <p class="sub">اقرأ القرآن، واستمع إلى كل آيةٍ بصوت <b>الشيخ محمود خليل الحصري</b> في المصحف المعلِّم، وكرّرها حتى تحفظها، ثم سمِّع لنفسك.</p>
+  <p class="sub">اقرأ القرآن، واستمع إلى كل آيةٍ في <b>المصحف المعلِّم للشيخين الحصري والمنشاوي</b> أو بأصوات نخبة من القرّاء، واقرأ معناها وتفسيرها، وكرّرها حتى تحفظها، ثم سمِّع لنفسك.</p>
   <ul class="chips">
-    <li>مصحف المدينة برواية حفص</li><li>بصوت الحصري المعلِّم</li><li>تكرار الآيات للحفظ</li><li>وضع التسميع</li><li>وردك اليومي</li><li>مواقيت الصلاة</li>
+    <li>مصحف المدينة برواية حفص</li><li>المصحف المعلِّم: الحصري والمنشاوي</li><li>قرّاء آخرون</li><li>التفسير ومعاني الكلمات</li><li>الإعراب والترجمة الإنجليزية</li><li>تكرار الآيات للحفظ</li><li>وضع التسميع</li><li>وردك اليومي</li><li>مواقيت الصلاة</li>
   </ul>
 </section>
 
@@ -348,6 +433,7 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
       <label><span class="sr">السورة</span><select id="selSurah" class="sel" aria-label="اختر السورة"><option>الفاتحة</option></select></label>
       <label><span class="sr">الجزء</span><select id="selJuz" class="sel" aria-label="اختر الجزء"></select></label>
       <label>صفحة <input id="inPage" class="num-in" type="number" min="1" max="604" value="1" inputmode="numeric" aria-label="رقم الصفحة"></label>
+      <button class="tgl" id="btnMode" aria-pressed="true" type="button" title="التبديل بين العرض المطابق للمصحف والعرض المكبّر"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 10.5h8M8 14h8M8 17.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>مطابق للمصحف</button>
       <button class="tgl" id="btnHide" aria-pressed="false" type="button"><svg width="18" height="18" aria-hidden="true"><use href="#i-eye"/></svg>وضع التسميع</button>
       <button class="ib" id="btnSmall" type="button" aria-label="تصغير الخط"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
       <button class="ib" id="btnBig" type="button" aria-label="تكبير الخط"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
@@ -366,7 +452,7 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
         <button class="btn" id="btnNextPage" type="button">الصفحة التالية ←</button>
       </div>
       <p class="note">اضغط على أي آية لتستمع إليها أو تكرّرها أو تشاركها. في وضع التسميع: اضغط على الآية لتظهر بعد أن تقرأها من حفظك.</p>
-      <p class="note">نصّ مصحف المدينة النبوية برواية حفص عن عاصم وخطّه، من الإصدار الرسمي لمجمع الملك فهد لطباعة المصحف الشريف، يُعرض كما هو دون أي تعديل. وإن لاحظت ما يستدعي المراجعة فراسلنا عبر واتساب.</p>
+      <p class="note">نصّ مصحف المدينة النبوية برواية حفص عن عاصم وخطّه، من الإصدار الرسمي لمجمع الملك فهد لطباعة المصحف الشريف، يُعرض كما هو دون أي تعديل، وبتوزيع السطور نفسه في ملف المجمع الرسمي: ١٥ سطرًا في كل صفحة. ولتكبير الخط اضغط «مطابق للمصحف» لتنتقل إلى العرض المكبّر. وإن لاحظت ما يستدعي المراجعة فراسلنا عبر واتساب.</p>
     </div>
   </section>
 
@@ -437,11 +523,39 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
   <button class="x" id="popX" type="button" aria-label="إغلاق">×</button>
   <div class="ref" id="popRef">—</div>
     <div class="acts">
+    <button type="button" id="aTafsir" class="pri"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6.5C10 5 6.8 4.5 3.5 5v12c3.3-.5 6.5 0 8.5 1.5 2-1.5 5.2-2 8.5-1.5V5c-3.3-.5-6.5 0-8.5 1.5zM12 6.5v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>التفسير ومعاني الكلمات</button>
     <button type="button" id="aPlay"><svg aria-hidden="true"><use href="#i-play"/></svg>استمع من هنا</button>
     <button type="button" id="aOne"><svg aria-hidden="true"><use href="#i-repeat"/></svg>كرّر هذه الآية</button>
     <button type="button" id="aShare"><svg aria-hidden="true"><use href="#i-share"/></svg>شارك الآية</button>
   </div>
 </div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" aria-hidden="true">
+  <div class="sh-box">
+    <div class="sh-head"><b id="shTitle">اختر</b><button class="sh-x" id="shX" type="button" aria-label="إغلاق">×</button></div>
+    <label class="sh-find"><span class="sr">بحث</span><input id="shFind" type="search" placeholder="اكتب اسم السورة أو رقمها…" autocomplete="off" enterkeyhint="go"></label>
+    <div class="sh-list" id="shList" role="listbox"></div>
+  </div>
+</div>
+
+<aside class="tf" id="tf" role="dialog" aria-modal="false" aria-labelledby="tfRef" aria-hidden="true">
+  <div class="tf-head">
+    <div class="tf-t"><b id="tfRef">—</b></div>
+    <button class="tf-b" id="tfPlay" type="button" aria-label="استمع إلى الآية"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    <button class="tf-b" id="tfPrev" type="button" aria-label="الآية السابقة"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button class="tf-b" id="tfNext" type="button" aria-label="الآية التالية"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button class="tf-b" id="tfX" type="button" aria-label="إغلاق التفسير">×</button>
+  </div>
+  <p class="tf-ay qf" id="tfAy"></p>
+  <div class="tabs" role="tablist" aria-label="نوع الشرح">
+    <button class="tab" role="tab" type="button" data-b="gharib">معاني الكلمات</button>
+    <button class="tab" role="tab" type="button" data-b="saadi">تفسير السعدي</button>
+    <button class="tab" role="tab" type="button" data-b="irab">الإعراب</button>
+    <button class="tab" role="tab" type="button" data-b="en" lang="en">English</button>
+  </div>
+  <div class="tf-body" id="tfBody" role="tabpanel" tabindex="0"></div>
+  <p class="tf-src" id="tfSrc"></p>
+</aside>
 
 <div class="player" role="region" aria-label="مشغّل التلاوة">
   <div class="pin">
@@ -453,14 +567,34 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
     <div class="psets" id="psets">
     <label>القارئ
       <select id="selRec" class="sel">
-        <option value="Husary_Muallim_128kbps">الحصري — المصحف المعلِّم</option>
-        <option value="Minshawy_Teacher_128kbps">المنشاوي — المصحف المعلِّم</option>
-        <option value="Husary_128kbps">الحصري — مرتّل</option>
-        <option value="Minshawy_Murattal_128kbps">المنشاوي — مرتّل</option>
-        <option value="Abdul_Basit_Murattal_192kbps">عبد الباسط — مرتّل</option>
-        <option value="Alafasy_128kbps">مشاري العفاسي</option>
-        <option value="Abdurrahmaan_As-Sudais_192kbps">عبد الرحمن السديس</option>
-        <option value="MaherAlMuaiqly128kbps">ماهر المعيقلي</option>
+        <optgroup label="المصحف المعلِّم — للتعليم والترديد">
+          <option value="Husary_Muallim_128kbps" data-d="قراءة تعليمية متأنية للترديد والحفظ">الحصري — المصحف المعلِّم</option>
+          <option value="Minshawy_Teacher_128kbps" data-d="قراءة تعليمية يرددها الأطفال بعده">المنشاوي — المصحف المعلِّم</option>
+        </optgroup>
+        <optgroup label="مرتّل">
+          <option value="Husary_128kbps">محمود خليل الحصري</option>
+          <option value="Minshawy_Murattal_128kbps">محمد صديق المنشاوي</option>
+          <option value="Abdul_Basit_Murattal_192kbps">عبد الباسط عبد الصمد</option>
+          <option value="Ayman_Sowaid_64kbps" data-d="قراءة متأنية واضحة الأحكام">أيمن رشدي سويد</option>
+          <option value="Muhammad_Ayyoub_128kbps">محمد أيوب</option>
+          <option value="Hudhaify_128kbps">علي الحذيفي</option>
+          <option value="Mohammad_al_Tablaway_128kbps">محمد محمود الطبلاوي</option>
+          <option value="Abu_Bakr_Ash-Shaatree_128kbps">أبو بكر الشاطري</option>
+          <option value="Abdullaah_3awwaad_Al-Juhaynee_128kbps">عبد الله عواد الجهني</option>
+          <option value="Alafasy_128kbps">مشاري العفاسي</option>
+          <option value="Abdurrahmaan_As-Sudais_192kbps">عبد الرحمن السديس</option>
+          <option value="Saood_ash-Shuraym_128kbps">سعود الشريم</option>
+          <option value="MaherAlMuaiqly128kbps">ماهر المعيقلي</option>
+          <option value="Yasser_Ad-Dussary_128kbps">ياسر الدوسري</option>
+        </optgroup>
+        <optgroup label="مجوَّد">
+          <option value="Husary_128kbps_Mujawwad">الحصري — مجوَّد</option>
+          <option value="Minshawy_Mujawwad_192kbps">المنشاوي — مجوَّد</option>
+          <option value="Abdul_Basit_Mujawwad_128kbps">عبد الباسط — مجوَّد</option>
+        </optgroup>
+        <optgroup label="ترجمة المعاني صوتيًّا">
+          <option value="English/Sahih_Intnl_Ibrahim_Walk_192kbps" data-d="ترجمة إنجليزية مسموعة لكل آية (إبراهيم ووكر)">English — Saheeh International</option>
+        </optgroup>
       </select>
     </label>
     <label>تكرار الآية
