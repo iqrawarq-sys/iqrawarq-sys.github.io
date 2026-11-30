@@ -43,6 +43,7 @@
   var prefs = store.get('prefs', { hide: false, qs: 0, rec: 'Husary_Muallim_128kbps', rep: '1', rate: '1' });
   if (prefs.mode !== 'flow') prefs.mode = 'page';
   var LINES = null; // توزيع سطور الصفحات الـ٦٠٤
+  var readerOn = false; // وضع القراءة بملء الشاشة
 
   // ---------- البيانات ----------
   function getJSON(url) {
@@ -188,12 +189,41 @@
     fitPage();
   }
   // حجم الخط: يملأ أطول سطرٍ معتاد عرضَ الصفحة، ويُصغَّر السطر الأطول وحده حتى لا يخرج عن الإطار
-  var REF = 18.6;
+  var REF = 18.6, LH = 2.05;
+  var mp = document.querySelector('.mpage'), pw = document.querySelector('.pagewrap');
   function fitPage() {
-    if (!qt.classList.contains('pg')) return;
+    var pg = qt.classList.contains('pg');
+    mp.classList.toggle('scroll', readerOn && !pg);
+    if (!readerOn || !pg) { mp.style.width = ''; qt.style.width = ''; }
+    if (!pg) return;
+    if (readerOn) { fitReader(); return; }
     var Wd = qt.clientWidth; if (!Wd) return;
     var fs = Math.min(42, Wd / REF);
     qt.style.fontSize = fs.toFixed(2) + 'px';
+    fitLines();
+  }
+  // وضع القراءة: أكبر خط تتسع معه الصفحة كاملة (١٥ سطرًا) في الشاشة عرضًا وارتفاعًا، دون تمرير
+  function fitReader() {
+    var cs = getComputedStyle(pw);
+    var aw = pw.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var ah = pw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (aw < 50 || ah < 50) return;
+    if (window.innerWidth > 700) aw -= 140; // مساحة سهمي التقليب على جانبي الصفحة
+    qt.style.fontSize = '10px'; qt.style.width = (10 * REF) + 'px'; mp.style.width = ''; // قياس الهوامش بخط صغير يتسع حتمًا
+    var cx = mp.offsetWidth - qt.offsetWidth;
+    var cy = mp.offsetHeight - qt.offsetHeight;
+    var fs = Math.min(64, (aw - cx) / REF, (ah - cy) / (15 * LH));
+    for (var k = 0; k < 3; k++) {
+      fs = Math.floor(fs * 100) / 100;
+      qt.style.fontSize = fs + 'px';
+      qt.style.width = (fs * REF) + 'px';
+      fitLines();
+      var over = mp.offsetHeight - ah;
+      if (over <= 0) break;
+      fs = fs * (ah - cy) / (ah - cy + over) - 0.05;
+    }
+  }
+  function fitLines() {
     qt.querySelectorAll('.ln').forEach(function (r) {
       r.style.fontSize = '';
       var em = parseFloat(r.dataset.em || 0);
@@ -216,6 +246,8 @@
     var st = null; ayahs.forEach(function (a) { if (!st && a.a === 1) st = a; });
     $('selSurah').value = String((st || f).s);
     $('selJuz').value = String(f.j);
+    $('rSurahV').textContent = NAMES ? NAMES.surahs[(st || f).s - 1] : sname((st || f).sn);
+    $('rJuzV').textContent = ar(f.j);
     markPlaying();
   }
 
@@ -224,7 +256,8 @@
     if (prefs.mode === 'page' && LINES) {
       try { renderPage(LINES[page - 1]); headInfo(); return; } catch (e) { qt.classList.remove('pg'); }
     }
-    qt.style.fontSize = '';
+    qt.style.fontSize = ''; qt.style.width = ''; mp.style.width = '';
+    mp.classList.toggle('scroll', readerOn);
     qt.textContent = '';
     var frag = document.createDocumentFragment();
     var flow = null;
@@ -265,14 +298,14 @@
     var changed = p !== page || !ayahs.length;
     page = p;
     store.set('last', p);
-    try { history.replaceState(null, '', '#p=' + p); } catch (e) { /* */ }
+    try { history.replaceState(history.state, '', '#p=' + p); } catch (e) { /* */ }
     closePop();
     if (changed) showLoading();
     return Promise.all([loadPage(p), loadLines().catch(function () { return null; })]).then(function (res) {
       var list = res[0];
       if (page !== p) return;
       ayahs = list; render();
-      if (changed && !after) { var tb = document.querySelector('.tools'), hh = (document.querySelector('header') || {}).offsetHeight || 0; var top = document.querySelector('.mpage').getBoundingClientRect().top + window.scrollY - hh - (tb ? tb.offsetHeight : 0) - 24; if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' }); }
+      if (changed && !after && !readerOn) { var tb = document.querySelector('.tools'), hh = (document.querySelector('header') || {}).offsetHeight || 0; var top = document.querySelector('.mpage').getBoundingClientRect().top + window.scrollY - hh - (tb ? tb.offsetHeight : 0) - 24; if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' }); }
       if (after) after();
       if (p < 604) loadPage(p + 1).catch(function () { });
       updateWird();
@@ -285,7 +318,7 @@
     qt.querySelectorAll('.ay.picked').forEach(function (o) { o.classList.remove('picked'); });
     selIdx = i; var e = ayEl(i);
     ayAll(i).forEach(function (x) { x.classList.add('picked'); });
-    if (e && scroll) e.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (e && scroll && !(readerOn && qt.classList.contains('pg'))) e.scrollIntoView({ block: 'center', behavior: 'smooth' });
     if (ayahs[i]) $('selSurah').value = String(ayahs[i].s);
   }
 
@@ -360,22 +393,38 @@
     $('nowRef').textContent = ay ? ('سورة ' + sname(ay.sn) + ' — الآية ' + ar(ay.a)) : 'اختر آية أو اضغط تشغيل';
     $('nowRec').textContent = recName() + (loopOne ? ' • تكرار مستمر' : '');
     if (ay && 'mediaSession' in navigator && window.MediaMetadata) {
-      try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'سورة ' + sname(ay.sn) + ' — ' + ar(ay.a), artist: recName(), album: 'المصحف المعلِّم — اقرأ وارق' }); } catch (e) { }
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'سورة ' + sname(ay.sn) + ' — ' + ar(ay.a), artist: recName(), album: 'المصحف المعلِّم — اقرأ وارق', artwork: [{ src: 'assets/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }] }); } catch (e) { }
     }
   }
 
-  function playAt(i) {
-    var ay = ayahs[i]; if (!ay) return;
-    cur = i; reps = 0;
-    select(i, true);
+  // تشغيل آية في عنصر الصوت نفسه دائمًا ودون انتظار: هكذا يسمح الجوال باستمرار التلاوة والشاشة مطفأة
+  function startAudio(ay) {
     var basm = needsBasmala(ay);
     audio.dataset.basm = basm ? '1' : '';
     audio.src = basm ? AUDIO + prefs.rec + '/001001.mp3' : url(ay.s, ay.a);
     audio.playbackRate = parseFloat(prefs.rate) || 1;
-    playing = true; setIcon(); markPlaying(); nowInfo();
+    playing = true; setIcon();
+    if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'playing'; } catch (e) { } }
     var pr = audio.play();
-    if (pr && pr.catch) pr.catch(function (err) { if (err && err.name === 'NotAllowedError') { playing = false; setIcon(); } });
-    var nx = ayahs[i + 1]; if (nx) { preloader.src = url(nx.s, nx.a); }
+    if (pr && pr.catch) pr.catch(function (err) {
+      // إن منع الجهازُ التشغيلَ والشاشة مطفأة، نُبقي التلاوة معلّقة لتُستأنف عند فتح الصفحة
+      if (err && err.name === 'NotAllowedError' && document.visibilityState !== 'hidden') { playing = false; setIcon(); }
+    });
+  }
+  // تجهيز الآية التالية مسبقًا، ولو كانت في الصفحة التالية
+  function preloadAfter(i) {
+    var nx = ayahs[i + 1];
+    if (!nx && page < 604 && cache[page + 1]) nx = cache[page + 1][0];
+    if (nx) preloader.src = url(nx.s, nx.a);
+    else if (page < 604) loadPage(page + 1).then(function (l) { if (playing && cur === ayahs.length - 1 && l[0]) preloader.src = url(l[0].s, l[0].a); }).catch(function () { });
+  }
+  function playAt(i) {
+    var ay = ayahs[i]; if (!ay) return;
+    cur = i; reps = 0;
+    select(i, true);
+    startAudio(ay);
+    markPlaying(); nowInfo();
+    preloadAfter(i);
   }
 
   audio.addEventListener('ended', function () {
@@ -394,6 +443,13 @@
   function next() {
     loopOne = false;
     if (cur + 1 < ayahs.length) { playAt(cur + 1); return; }
+    if (page < 604 && cache[page + 1]) {
+      // الصفحة التالية جاهزة: نبدأ تلاوتها فورًا، ثم نعرضها
+      var first = cache[page + 1][0]; cur = 0; reps = 0;
+      startAudio(first);
+      goPage(page + 1, function () { cur = 0; select(0, true); markPlaying(); nowInfo(); preloadAfter(0); }, true);
+      return;
+    }
     if (page < 604) { goPage(page + 1, function () { playAt(0); }, true); }
     else { playing = false; setIcon(); markPlaying(); toast('صدق الله العظيم'); }
   }
@@ -403,7 +459,7 @@
     if (page > 1) { goPage(page - 1, function () { playAt(ayahs.length - 1); }, true); }
   }
   function toggle() {
-    if (playing) { audio.pause(); playing = false; setIcon(); markPlaying(); return; }
+    if (playing) { audio.pause(); playing = false; setIcon(); markPlaying(); if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (e) { } } return; }
     if (cur < 0 || !audio.src || !ayahs[cur]) { playAt(selIdx >= 0 ? selIdx : 0); return; }
     playing = true; setIcon(); markPlaying(); audio.play();
   }
@@ -422,6 +478,16 @@
       navigator.mediaSession.setActionHandler('pause', toggle);
     } catch (e) { }
   }
+  // إن أوقف الجهازُ التلاوة أثناء إطفاء الشاشة، تُستأنف تلقائيًّا عند العودة إلى الصفحة
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' || !playing || !audio.paused || !audio.src) return;
+    if (audio.ended) { audio.dispatchEvent(new Event('ended')); return; }
+    var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { playing = false; setIcon(); markPlaying(); });
+  });
+  // إن أوقف النظامُ الصوتَ (مكالمة أو تطبيق آخر) نحدّث الزر بدل أن يبقى معلّقًا
+  audio.addEventListener('pause', function () {
+    if (playing && audio.paused && !audio.ended && document.visibilityState === 'visible') { playing = false; setIcon(); markPlaying(); }
+  });
 
   // ---------- الإعدادات ----------
   function savePrefs() { store.set('prefs', prefs); }
@@ -671,6 +737,7 @@
           if (N) b.appendChild(el('small', 'mt qf', N.juz[j - 1]));
         }
       });
+      if (ayahs.length) headInfo();
       makePicker($('selRec'), {
         title: 'اختر القارئ', cls: 'pick-rec',
         short: function (o) { return o.textContent; },
@@ -790,6 +857,77 @@
   $('tfPrev').addEventListener('click', function () { tfStep(-1); });
   $('tfPlay').addEventListener('click', function () { loopOne = false; playAt(tfIdx); });
   $('aTafsir').addEventListener('click', function () { closePop(); openTafsir(selIdx); });
+
+  // ---------- وضع القراءة بملء الشاشة ----------
+  // يُخفي كل ما حول المصحف ويعرض الصفحة كاملة في الشاشة، ويتذكّره الجهاز للمرة القادمة
+  function setBars() {
+    var rb = $('rbar'), pl = document.querySelector('.player');
+    var root = document.documentElement.style;
+    if (rb && rb.offsetHeight) root.setProperty('--rbh', rb.offsetHeight + 'px');
+    if (pl && pl.offsetHeight) root.setProperty('--pbh', pl.offsetHeight + 'px');
+  }
+  function enterReader(push) {
+    if (readerOn) return;
+    readerOn = true; store.set('reader', true);
+    try { history.scrollRestoration = 'manual'; } catch (e) { } // حتى لا يُرجع المتصفحُ الصفحةَ إلى أعلاها عند الخروج
+    document.body.classList.add('reader');
+    closePop();
+    if (push !== false) { try { history.pushState({ r: 1 }, '', location.hash); } catch (e) { } }
+    setBars(); fitPage();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setBars(); fitPage(); });
+    var e = ayEl(cur >= 0 ? cur : 0); if (e) { try { e.focus({ preventScroll: true }); } catch (x) { } }
+  }
+  function exitReader(fromHistory) {
+    if (!readerOn) return;
+    readerOn = false; store.set('reader', false);
+    document.body.classList.remove('reader', 'rtools');
+    $('rTools').setAttribute('aria-expanded', 'false');
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () { });
+    fitPage();
+    if (!fromHistory && history.state && history.state.r) { try { history.back(); } catch (e) { } }
+    requestAnimationFrame(function () { // الرجوع إلى المصحف نفسه في الصفحة العادية
+      var tb = document.querySelector('.tools'), hh = (document.querySelector('header') || {}).offsetHeight || 0;
+      var top = mp.getBoundingClientRect().top + window.scrollY - hh - (tb ? tb.offsetHeight : 0) - 24;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+    });
+  }
+  window.addEventListener('popstate', function () { if (readerOn && !(history.state && history.state.r)) exitReader(true); });
+  $('btnReader').addEventListener('click', function () { enterReader(); });
+  $('btnReader2').addEventListener('click', function () { enterReader(); });
+  $('rExit').addEventListener('click', function () { exitReader(); });
+  $('rNext').addEventListener('click', function () { goPage(page + 1); });
+  $('rPrev').addEventListener('click', function () { goPage(page - 1); });
+  function clickPicker(id) { var w = $(id).closest('label'), b = w && w.nextElementSibling; if (b && b.classList.contains('pick')) b.click(); }
+  $('rSurah').addEventListener('click', function () { clickPicker('selSurah'); });
+  $('rJuz').addEventListener('click', function () { clickPicker('selJuz'); });
+  $('rHide').addEventListener('click', function () { $('btnHide').click(); });
+  $('rTools').addEventListener('click', function () {
+    var o = document.body.classList.toggle('rtools');
+    this.setAttribute('aria-expanded', String(o));
+  });
+  document.addEventListener('click', function (e) {
+    if (document.body.classList.contains('rtools') && !e.target.closest('.tools') && !e.target.closest('#rTools') && !e.target.closest('.sheet')) {
+      document.body.classList.remove('rtools'); $('rTools').setAttribute('aria-expanded', 'false');
+    }
+  });
+  new MutationObserver(function () { $('rHide').setAttribute('aria-pressed', $('btnHide').getAttribute('aria-pressed')); })
+    .observe($('btnHide'), { attributes: true, attributeFilter: ['aria-pressed'] });
+  $('rHide').setAttribute('aria-pressed', $('btnHide').getAttribute('aria-pressed'));
+  // ملء شاشة الجهاز كله (الحاسوب وأجهزة أندرويد؛ لا يتوفر في آيفون)
+  var de = document.documentElement;
+  if (de.requestFullscreen && document.fullscreenEnabled) {
+    $('rFull').hidden = false;
+    $('rFull').addEventListener('click', function () {
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () { });
+      else de.requestFullscreen().catch(function () { toast('تعذّر ملء الشاشة في هذا المتصفح'); });
+    });
+    document.addEventListener('fullscreenchange', function () {
+      $('rFull').setAttribute('aria-pressed', String(!!document.fullscreenElement));
+      setTimeout(function () { setBars(); fitPage(); }, 150);
+    });
+  }
+  window.addEventListener('resize', function () { if (readerOn) setBars(); });
+  if (store.get('reader', false)) enterReader(false);
 
   // ---------- البدء ----------
   function fromHash() {
