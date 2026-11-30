@@ -207,6 +207,8 @@ body.noscroll{overflow:hidden}
 .pg .ln.lh .sbanner{height:2.6em;min-height:0;margin:.04em 0;padding:0 3em .12em;font-size:.76em;line-height:1}
 .sbanner{min-height:2.3em;line-height:1;padding-bottom:.1em}
 #topSurah{font-family:var(--f-q);font-weight:400;font-size:1.25em;line-height:1.5}
+#topJuz{font-family:var(--f-naskh);font-weight:700;font-size:1.12em;line-height:1.5} /* اسم الجزء بخط النسخ كما في رأس صفحة المصحف المطبوع */
+.rb .rv:not(.qf){font-family:var(--f-naskh);font-size:18px}
 /* العرض المطابق لمصحف المدينة: ١٥ سطرًا */
 .qtext.pg{line-height:2.05;text-align:justify;text-align-last:justify;word-spacing:0}
 .pg .ln{white-space:nowrap;overflow:hidden;text-align:justify;text-align-last:justify;min-height:2.05em}
@@ -381,7 +383,8 @@ body.reader .pnav,body.reader .note{display:none}
 body.reader .mpage{position:relative;max-width:100%;max-height:100%;padding:6px;border-radius:8px;box-shadow:0 20px 60px #000a,0 0 0 1px #c9a24a88}
 body.reader .mpage.scroll{width:min(100%,900px);height:100%;overflow-y:auto;overscroll-behavior:contain}
 body.reader .mframe{min-height:0;margin:4px;padding:clamp(6px,1.4vh,14px) clamp(8px,1.6vw,22px) clamp(4px,1vh,10px)}
-body.reader .mtop{font-size:13px;padding-bottom:4px;margin-bottom:2px}
+body.reader .mtop{font-size:13px;padding-bottom:4px;margin-bottom:2px;white-space:nowrap}
+body.reader .mtop span{overflow:hidden;text-overflow:ellipsis}
 body.reader .mfoot{margin-top:4px}
 body.reader .mfoot span{font-size:15px;padding:0 12px;min-width:44px}
 body.reader .qtext.pg{min-height:calc(15 * 2.05em);display:flex;flex-direction:column;justify-content:center;margin-inline:auto}

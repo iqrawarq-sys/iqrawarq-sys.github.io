@@ -209,9 +209,13 @@
     var ah = pw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (aw < 50 || ah < 50) return;
     if (window.innerWidth > 700) aw -= 140; // مساحة سهمي التقليب على جانبي الصفحة
-    qt.style.fontSize = '10px'; qt.style.width = (10 * REF) + 'px'; mp.style.width = ''; // قياس الهوامش بخط صغير يتسع حتمًا
-    var cx = mp.offsetWidth - qt.offsetWidth;
+    // قياس الهوامش بخط صغير يتسع حتمًا، والصفحة بعرضها المتاح حتى لا ينكسر سطر العنوان أثناء القياس
+    qt.style.fontSize = '10px'; qt.style.width = (10 * REF) + 'px'; mp.style.width = Math.min(aw, 1000) + 'px';
+    var probeW = mp.offsetWidth;
+    var fr = qt.parentNode, fcs = getComputedStyle(fr);
+    var cx = probeW - (fr.clientWidth - parseFloat(fcs.paddingLeft) - parseFloat(fcs.paddingRight)); // الهوامش الأفقية حول النص
     var cy = mp.offsetHeight - qt.offsetHeight;
+    mp.style.width = '';
     var fs = Math.min(64, (aw - cx) / REF, (ah - cy) / (15 * LH));
     for (var k = 0; k < 3; k++) {
       fs = Math.floor(fs * 100) / 100;
