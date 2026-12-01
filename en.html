@@ -253,6 +253,11 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
 @media(max-width:380px){.brand{font-size:22px;gap:8px}.brand img{width:38px;height:38px}.nav .btn{padding:6px 12px;font-size:14px}}
 .hero p.intro{display:block;max-width:46ch}
 @media(max-width:600px){.hero .slogan{font-size:24px;line-height:1.4}.hero h1{font-size:42px}}
+.vframe video::cue{background:#0a2a20e0;color:#fff;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:15px;line-height:1.35}
+.vt{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.vt summary{font-size:16px;padding:12px 0}
+.vt ol{margin:0;padding:0 0 14px 20px;color:var(--soft);font-size:15px;line-height:1.7;text-align:start}
+.vt li+li{margin-top:6px}
 .note{font-size:14px;color:var(--soft);margin-top:14px}
 </style>
 </head>
@@ -329,8 +334,9 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
 <section class="band" id="intro">
   <div class="wrap intro">
     <div class="vframe">
-      <video controls playsinline preload="metadata" poster="assets/video/intro-poster.jpg" width="480" height="854" aria-label="Introductory video about Iqra Warq Academy (in Arabic)">
+      <video controls playsinline preload="metadata" poster="assets/video/intro-poster.jpg" width="480" height="854" aria-label="Introductory video about Iqra Warq Academy, Arabic narration with English subtitles">
         <source src="assets/video/intro.mp4" type="video/mp4">
+        <track kind="subtitles" src="assets/video/intro-en.vtt" srclang="en" label="English" default>
         Your browser does not support video playback.
       </video>
     </div>
@@ -338,7 +344,19 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
       <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
       <h2>Meet Iqra Warq</h2>
       <p class="lead">In under a minute: who we are, what we teach, and how to begin your journey with us.</p>
-      <p class="note">The video is in Arabic.</p>
+      <p class="note">Arabic narration with English subtitles.</p>
+      <details class="vt">
+        <summary>What the video shows (in English)</summary>
+        <ol>
+          <li><i>It will be said to the companion of the Quran: "Recite and rise."</i></li>
+          <li>So where does your journey begin? Right here…</li>
+          <li><b>Iqra Warq Academy</b> — teaching the Holy Quran and the Arabic language online.</li>
+          <li><b>Our programs:</b> Tajweed &amp; Recitation (correct recitation with its rules) · Memorization &amp; Mastery (solid memorization, step by step) · Revision &amp; Follow-up (keeping what you have memorized firm) · Arabic (for native and non-native speakers).</li>
+          <li><b>Learning that suits you:</b> all ages · men and women · online · complete privacy · flexible times.</li>
+          <li>Your first lesson is a trial, so don't put off your first step.</li>
+          <li><b>Iqra Warq</b> — together, toward a generation elevated by the Quran. To register or ask: WhatsApp <bdi dir="ltr">+968 7554 2204</bdi> · Instagram <bdi dir="ltr">@iqrawarq1</bdi></li>
+        </ol>
+      </details>
       <ul class="ticks">
         <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Recitation and tajweed, memorization and mastery, revision and follow-up, and ijazah with a connected chain of narration</span></li>
         <li><svg aria-hidden="true"><use href="#tick"/></svg><span>For all ages, men and women</span></li>
