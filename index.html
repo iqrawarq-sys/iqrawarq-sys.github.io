@@ -9,6 +9,9 @@
 <title>أكاديمية اقرأ وارق</title>
 <meta name="description" content="أكاديمية اقرأ وارق: تعليم القرآن الكريم تلاوةً وتجويدًا وحفظًا، وتعليم اللغة العربية، عن بُعد، لجميع الأعمار، بخصوصية تامة ومواعيد مرنة. الحصة الأولى تجريبية، ومصحف معلِّم مجاني بصوت الحصري.">
 <link rel="canonical" href="https://iqrawarq.com/">
+<link rel="alternate" hreflang="ar" href="https://iqrawarq.com/">
+<link rel="alternate" hreflang="en" href="https://iqrawarq.com/en.html">
+<link rel="alternate" hreflang="x-default" href="https://iqrawarq.com/">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -237,6 +240,12 @@ details p{padding-bottom:18px;color:var(--soft)}
 @media(max-width:600px){.wa-float .dot,.wa-float .dot svg{width:56px;height:56px}}
 @media print{.wa-float{display:none}}
 footer{background:#0a3427;color:#cfc6ad;padding:26px max(5vw,16px) 96px;font-size:15px;text-align:center;border-top:1px solid #c9a24a44}
+/* زر اللغة */
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid #e6c97a;color:#f3dc98;background:#ffffff0d;text-decoration:none;font-family:"IBM Plex Sans Arabic",var(--f-body);font-weight:700;font-size:16px;line-height:1;direction:ltr;transition:background .2s,color .2s}
+.lang svg{width:19px;height:19px;flex:none}
+.lang:hover,.lang:focus-visible{background:linear-gradient(145deg,#f3dc98,#c9a24a);color:#0a2a20}
+.nav .lang{margin-inline-start:4px}
+@media(max-width:760px){.nav .links{flex:1 1 calc(100% - 132px);width:auto}.nav .lang{order:4;margin:0;min-height:40px;padding:5px 12px;font-size:15px}}
 footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);font-size:26px;line-height:1.6}
 </style>
 </head>
@@ -249,6 +258,7 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
     <radialGradient id="igGrad" cx="0.3" cy="1.07" r="1.3"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient>
     <symbol id="tick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.6 3.4 4.2-.6-.6 4.2L22 12l-3.8 2.9.6 4.2-4.2-.6L12 22l-2.6-3.5-4.2.6.6-4.2L2 12l3.8-3-.6-4.2 4.2.6zM8.5 12.2l2.3 2.3 4.7-4.7"/></symbol>
     <symbol id="orn" viewBox="0 0 140 18"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 9h48M90 9h48"/><path d="M70 1l8 8-8 8-8-8z" fill="currentColor"/><circle cx="56" cy="9" r="2.5"/><circle cx="84" cy="9" r="2.5"/></g></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2s1.2-6.6 3.8-9.2z"/></g></symbol>
   </defs>
 </svg>
 
@@ -265,6 +275,7 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
       <a href="#how">كيف نبدأ</a>
       <a href="#faq">أسئلة شائعة</a>
     </div>
+    <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="Switch to English"><svg aria-hidden="true"><use href="#globe"/></svg>English</a>
     <a class="btn btn-gold wa-link" href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>احجز حصتك</a>
   </nav>
 </header>
