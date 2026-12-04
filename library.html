@@ -264,6 +264,10 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
 <style>
 @font-face{font-family:"AmiriB";font-weight:700;font-display:swap;src:url(assets/fonts/amiri-700.woff2) format("woff2")}
 .wrap1{max-width:1240px;margin-inline:auto}
+.wa-float .dot{box-shadow:0 6px 18px #0b3d2a66,0 0 0 3px #ffffffcc}
+@media(max-width:600px){.wa-float .dot,.wa-float .dot svg{width:45px;height:45px}.wa-float .tip{display:none}}
+@supports (animation-timeline: scroll()){@media (prefers-reduced-motion:no-preference){.wa-float{animation:waShow linear both;animation-timeline:scroll(root);animation-range:55vh 75vh}}}
+@keyframes waShow{from{opacity:0;transform:translateY(16px) scale(.7);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
 .hacts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
 .libb .lh{text-align:center;margin-bottom:28px}.libb .lh h2{margin-top:6px}
 .libb.alt{background:color-mix(in srgb,var(--paper) 70%,transparent)}
@@ -280,6 +284,8 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
 .mhero .wrap{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .phero h1.mrq{font-family:"Aref Ruqaa",var(--f-head);font-size:clamp(64px,13vw,112px);line-height:1.1;color:#f3dc98;text-shadow:0 4px 18px #0006;margin:0}
 .mrs{font-family:"El Messiri",var(--f-head);font-weight:700;font-size:clamp(20px,4.6vw,26px);color:#fff;margin:0}
+.mrqw{font-family:"Aref Ruqaa",var(--f-head);font-weight:700;font-size:1.5em;line-height:1;color:#0f3d2e;margin:0 1px;position:relative;top:2px}
+.nw{white-space:nowrap}
 .mtag{font-family:"AmiriB","Amiri",serif;font-weight:700;font-size:clamp(23px,5.4vw,32px);color:#e6c97a;margin:4px 0 6px;display:flex;align-items:center;gap:12px}
 .mtag::before,.mtag::after{content:"";width:34px;height:1.5px;background:linear-gradient(90deg,transparent,#e6c97a)}.mtag::after{transform:scaleX(-1)}
 .mhero .lead{max-width:34em;margin:4px auto 0}.mini{font-size:14px;color:#cfe3d8;opacity:.9;margin:2px 0 14px}
@@ -337,8 +343,8 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
     <p class="mrs">مكتبة اقرأ وارق</p>
     <p class="mtag">خطوةً خطوة… نحو الإتقان</p>
     <p class="lead">ملفاتٌ تعليمية <b>مفتوحة للجميع</b> ومجانية، للطالب ووليّ الأمر والمعلّم — جاهزة للطباعة.</p>
-    <p class="mini">بلا تسجيل · آياتها من مصحف المدينة النبوية · أمثلة بصوت الحصري</p>
-    <a class="btn btn-gold" href="https://wa.me/?text=%D8%A7%D9%84%D9%85%D9%90%D8%B1%D9%82%D8%A7%D8%A9%20%E2%80%94%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82%3A%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9%20%D9%84%D9%84%D8%AC%D9%85%D9%8A%D8%B9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%AC%D9%88%D9%8A%D8%AF%20%D9%88%D8%A7%D9%84%D8%AD%D9%81%D8%B8%D8%8C%20%D8%AE%D8%B7%D9%88%D8%A9%D9%8B%20%D8%AE%D8%B7%D9%88%D8%A9%20%D9%86%D8%AD%D9%88%20%D8%A7%D9%84%D8%A5%D8%AA%D9%82%D8%A7%D9%86%3A%20https%3A//iqrawarq.com/library.html" rel="noopener noreferrer" target="_blank" data-goatcounter-click="share/library" data-goatcounter-title="مشاركة المكتبة على واتساب">شارك المِرقاة على واتساب</a>
+    <p class="mini">بلا تسجيل · آياتها من مصحف المدينة النبوية · <span class="nw">أمثلة بصوت الحصري</span></p>
+    <a class="btn btn-gold" href="https://wa.me/?text=%D8%A7%D9%84%D9%85%D9%90%D8%B1%D9%82%D8%A7%D8%A9%20%E2%80%94%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82%3A%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9%20%D9%84%D9%84%D8%AC%D9%85%D9%8A%D8%B9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%AC%D9%88%D9%8A%D8%AF%20%D9%88%D8%A7%D9%84%D8%AD%D9%81%D8%B8%D8%8C%20%D8%AE%D8%B7%D9%88%D8%A9%D9%8B%20%D8%AE%D8%B7%D9%88%D8%A9%20%D9%86%D8%AD%D9%88%20%D8%A7%D9%84%D8%A5%D8%AA%D9%82%D8%A7%D9%86%3A%20https%3A//iqrawarq.com/library.html" rel="noopener noreferrer" target="_blank" data-goatcounter-click="share/library" data-goatcounter-title="مشاركة المكتبة على واتساب"><span>شارك <span class="mrqw">المِرقاة</span> على واتساب</span></a>
     <p class="jl">انتقل إلى</p><nav class="jump" aria-label="أقسام المكتبة"><a href="#tajweed"><img src="assets/icons/tajweed.svg" width="72" height="74" alt="">دروس التجويد</a><a href="#hifz"><img src="assets/icons/review.svg" width="72" height="74" alt="">الحفظ والمراجعة</a><a href="mushaf.html"><img src="assets/icons/hifz.svg" width="72" height="74" alt="">المصحف المعلِّم</a></nav>
   </div>
 </section>
@@ -378,7 +384,7 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
 </footer>
 
 <a class="wa-float wa-link" href="https://wa.me/96875542204" rel="noopener noreferrer" target="_blank" aria-label="راسلنا على واتساب لحجز الحصة التجريبية">
-  <span class="dot"><svg aria-hidden="true"><use href="#wa"/></svg></span>
+  <span class="dot"><svg aria-hidden="true" viewBox="0 0 32 32"><defs><linearGradient id="waG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cf08a"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="url(#waG)"/><g transform="translate(16 16) scale(1.06) translate(-15.95 -16)"><path d="M16 6.6a9.4 9.4 0 0 0-8.1 14.2L6.6 25.4l4.7-1.2A9.4 9.4 0 1 0 16 6.6z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M12.9 10.9c.3 0 .5 0 .7.5l.9 2.1c.1.3 0 .5-.1.7l-.7.8c-.2.2-.2.4-.1.6.9 1.7 2.2 2.9 3.9 3.7.2.1.5.1.6-.1l.9-1.1c.2-.2.4-.3.7-.2l2.1 1c.3.1.4.3.4.5 0 .6-.3 1.6-1.2 2.1-.8.4-1.8.5-2.7.2-1.4-.4-3.2-1.3-4.8-2.9-1.6-1.6-2.7-3.5-3-5-.2-.9 0-1.8.5-2.5.4-.5.9-.9 1.3-.9z" fill="#fff"/></g></svg></span>
   <span class="tip">احجز حصتك على واتساب</span>
 </a>
 
