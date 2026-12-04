@@ -247,6 +247,18 @@ footer{background:#0a3427;color:#cfc6ad;padding:26px max(5vw,16px) 96px;font-siz
 .nav .lang{margin-inline-start:4px}
 @media(max-width:760px){.nav .links{flex:1 1 calc(100% - 132px);width:auto}.nav .lang{order:4;margin:0;min-height:40px;padding:5px 12px;font-size:15px}}
 footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);font-size:26px;line-height:1.6}
+.mrqb{padding:clamp(22px,3vw,36px) max(5vw,16px);background:var(--bg)}
+.mrqc{max-width:980px;margin-inline:auto;display:flex;align-items:center;gap:18px;padding:16px 22px;border-radius:22px;text-decoration:none;color:inherit;background:linear-gradient(135deg,#0f4c3a,#14644c);border:1.5px solid #e6c97a;box-shadow:0 14px 34px #0f4c3a33;transition:transform .2s}
+.mrqc:hover,.mrqc:focus-visible{transform:translateY(-2px)}
+.mrqc img{flex:none;width:76px;height:auto;filter:drop-shadow(0 6px 10px #0006)}
+.mrqt{flex:1;display:flex;flex-direction:column;gap:4px}
+.mrqn{display:flex;align-items:center;gap:10px}.mrqn b{font-family:var(--f-display);font-size:34px;line-height:1.1;color:#f3dc98;font-weight:700}
+.mrqn i{font-style:normal;font-size:12px;font-weight:700;background:#25D366;color:#062b19;border-radius:999px;padding:3px 9px}
+.mrqs{font-family:var(--f-head);font-weight:700;font-size:17px;line-height:1.5;color:#f3ecd9}.mrqs b{color:#f3dc98}
+@font-face{font-family:"AmiriB";font-weight:700;font-display:swap;src:url(assets/fonts/amiri-700.woff2) format("woff2")}
+.mrqg{font-family:"AmiriB","Amiri",serif;font-weight:700;font-size:23px;line-height:1.5;color:#e6c97a;letter-spacing:.2px;text-shadow:0 2px 8px #0005}
+.mrqgo{flex:none;font-family:var(--f-head);font-weight:700;font-size:16px;background:linear-gradient(145deg,#f7e3a6,#dcb862 55%,#b38a2e);color:#0a2a20;border-radius:999px;padding:10px 20px;box-shadow:0 4px 14px #0005}
+@media(max-width:640px){.mrqc{flex-wrap:wrap;gap:12px;padding:16px}.mrqc img{width:62px}.mrqn b{font-size:30px}.mrqh{display:none}.mrqs{font-size:17px}.mrqg{font-size:21px}.mrqgo{flex:1 1 100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -266,13 +278,13 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
   <nav class="nav" aria-label="التنقل الرئيسي">
     <a class="brand" href="#top"><img src="assets/emblem.png" width="46" height="46" alt="">اقرأ وارق</a>
     <div class="links">
+      <a href="library.html" class="new">المكتبة</a>
+      <a href="mushaf.html">المصحف المعلِّم</a>
       <a href="#intro">تعرّف إلينا</a>
-      <a href="mushaf.html" class="new">المصحف المعلِّم</a>
       <a href="#quran">القرآن الكريم</a>
       <a href="#arabic">اللغة العربية</a>
       <a href="#why">لماذا نحن</a>
       <a href="prices.html">الباقات والأسعار</a>
-      <a href="#how">كيف نبدأ</a>
       <a href="#faq">أسئلة شائعة</a>
     </div>
     <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="Switch to English"><svg aria-hidden="true"><use href="#globe"/></svg>English</a>
@@ -371,6 +383,14 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
       </div>
     </a>
   </div>
+</section>
+
+<section class="mrqb" aria-label="المِرقاة — مكتبة اقرأ وارق">
+  <a class="mrqc" href="library.html" data-goatcounter-click="home/mirqat-banner" data-goatcounter-title="شريط المرقاة في الرئيسية">
+    <img src="assets/icons/tajweed.svg" width="76" height="78" alt="">
+    <span class="mrqt"><span class="mrqn"><b>المِرقاة</b><i>جديد</i></span><span class="mrqs"><span class="mrqh">مكتبة اقرأ وارق · </span>ملفات مجانية <b>مفتوحة للجميع</b></span><span class="mrqg">خطوةً خطوة… نحو الإتقان</span></span>
+    <span class="mrqgo">تصفّح المكتبة <span aria-hidden="true">←</span></span>
+  </a>
 </section>
 
 <section class="band" id="quran" style="background:var(--paper);border-block:1px solid var(--line)">
