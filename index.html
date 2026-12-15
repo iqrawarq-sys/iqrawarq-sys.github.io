@@ -262,8 +262,11 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
 .tdc .tdm{flex:none;width:80px;height:auto;filter:drop-shadow(0 6px 10px #0006)}
 .tdc .mrqs{color:#fbeee6}
 @media(max-width:640px){.tdc .tdm{width:66px;height:auto}}
-.mqbn{margin-top:16px;background:linear-gradient(135deg,#6e4c0f,#9c6d12 50%,#c9972f)}.mqbn .mrqs{color:#fff6dc}.mqbn .mrqs b{color:#fff}.mqbn .mrqg{color:#fff2c2}.mqbn .mrqn b{color:#fff6dc}.mqbn .mrqgo{background:linear-gradient(145deg,#1d6b52,#0f4c3a);color:#f3dc98}
-.mqbn .mqim{flex:none;width:84px;height:auto;filter:drop-shadow(0 6px 10px #0006)}@media(max-width:640px){.mqbn .mqim{width:68px}}
+.mqu{margin-top:16px;background:radial-gradient(circle at 88% 30%,#c0533c55,transparent 45%),linear-gradient(135deg,#7e2418,#a3392a 55%,#b8482f);border:2px solid #e6c97a}
+.mqu .mrqs{color:#fbeee6}.mqu .mqim{flex:none;width:96px;height:auto;filter:drop-shadow(0 8px 12px #0007)}
+.mqbs{flex:none;display:flex;flex-direction:column;gap:10px}.mqbs .mrqgo{text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.mrqgo.alt{background:#0f4c3a;color:#f3dc98;border:1.5px solid #e6c97a}.mrqgo.alt svg{width:17px;height:17px}
+@media(max-width:640px){.mqu .mqim{width:72px}.mqbs{flex:1 1 100%;flex-direction:row}.mqbs .mrqgo{flex:1;padding:10px 8px;font-size:15px}}
 @media(max-width:640px){.mrqc{flex-wrap:wrap;gap:12px;padding:16px}.mrqc img{width:62px}.mrqn b{font-size:30px}.mrqh{display:none}.mrqs{font-size:17px}.mrqg{font-size:21px}.mrqgo{flex:1 1 100%;text-align:center}}
 </style>
 </head>
@@ -397,16 +400,14 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
     <span class="mrqt"><span class="mrqn"><b>المِرقاة</b><i>جديد</i></span><span class="mrqs"><span class="mrqh">مكتبة اقرأ وارق · </span>ملفات مجانية <b>مفتوحة للجميع</b></span><span class="mrqg">خطوةً خطوة… نحو الإتقان</span></span>
     <span class="mrqgo">تصفّح المكتبة <span aria-hidden="true">←</span></span>
   </a>
-  <a class="mrqc tdc" href="tahaddi/" data-goatcounter-click="home/tahaddi-banner" data-goatcounter-title="شريط التحدي في الرئيسية">
-    <img class="tdm" src="assets/icons/medal.webp" width="80" height="84" alt="" aria-hidden="true">
-    <span class="mrqt"><span class="mrqn"><b>تحدّي اقرأ وارق</b><i>جديد</i></span><span class="mrqs"><span class="mrqh">اختبر حفظك وفهمك لجزء عمّ · </span><b>٤ جولات مجانية</b> للكبار والصغار</span><span class="mrqg">أجب… وارتقِ… وفُز بالميدالية</span></span>
-    <span class="mrqgo">ابدأ التحدي <span aria-hidden="true">←</span></span>
-  </a>
-  <a class="mrqc mqbn" href="maraqi.html" data-goatcounter-click="home/maraqi-banner" data-goatcounter-title="شريط المراقي في الرئيسية">
-    <img class="mqim" src="assets/icons/maraqi.svg" width="84" height="84" alt="" aria-hidden="true">
-    <span class="mrqt"><span class="mrqn"><b>مراقي اقرأ وارق</b><i>جديد</i></span><span class="mrqs"><span class="mrqh">تحدّيات قرآنية متدرجة · </span><b>سورة الكهف</b> و<b>قصة آدم عليه السلام</b></span><span class="mrqg">درجةً درجة… نحو القمّة</span></span>
-    <span class="mrqgo">اكتشف المراقي <span aria-hidden="true">←</span></span>
-  </a>
+  <div class="mrqc mqu">
+    <img class="mqim" src="assets/icons/maraqi.webp" width="96" height="96" alt="" aria-hidden="true">
+    <span class="mrqt"><span class="mrqn"><b>مراقي اقرأ وارق</b><i>جديد</i></span><span class="mrqs"><span class="mrqh">تحدّيات قرآنية متدرجة · </span><b>جزء عمّ</b> و<b>سورة الكهف</b> و<b>قصة آدم</b></span><span class="mrqg">درجةً درجة… نحو القمّة</span></span>
+    <span class="mqbs">
+      <a class="mrqgo" href="tahaddi/" data-goatcounter-click="home/maraqi-free" data-goatcounter-title="المراقي: ابدأ مجانًا">ابدأ مجانًا <span aria-hidden="true">←</span></a>
+      <a class="mrqgo alt" href="maraqi.html" data-goatcounter-click="home/maraqi-hub" data-goatcounter-title="المراقي: مسارات المعلّمين"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>مسارات المعلّمين</a>
+    </span>
+  </div>
 </section>
 
 <section class="band" id="quran" style="background:var(--paper);border-block:1px solid var(--line)">
@@ -560,5 +561,15 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
 
 <script src="script.js" defer></script>
 <script data-goatcounter="https://iqrawarq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>/*ux_v1*/
+/* ===== شرائط .mrqb في الرئيسية (ux_audit 2026-12-15) — يُلحق في وسم style جديد قبل نهاية body ===== */
+@media (max-width:640px){
+ /* زرّا بطاقة المراقي كانا يلتفّان إلى سطرين (78px) على 360px */
+ .mqbs{gap:8px}
+ .mqbs .mrqgo{white-space:nowrap;font-size:14.5px;padding:10px 6px;gap:6px;min-height:48px}
+ .mrqgo.alt svg{width:15px;height:15px}
+}
+@media (hover:none){.mrqc:hover{transform:none}}
+</style>
 </body>
 </html>
