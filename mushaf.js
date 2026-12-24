@@ -494,7 +494,14 @@
   });
 
   // ---------- الإعدادات ----------
-  function savePrefs() { store.set('prefs', prefs); }
+  // قارئ يحدده الرابط (مثل ‎#s=18:1&r=husary) لهذه الزيارة فقط، دون تغيير اختيار الزائر المحفوظ
+  var LINK_REC = { husary: 'Husary_128kbps', muallim: 'Husary_Muallim_128kbps' }, keptRec = null;
+  (function () { var m = /[#&]r=([a-z]+)/.exec(location.hash); if (m && LINK_REC.hasOwnProperty(m[1])) { keptRec = prefs.rec; prefs.rec = LINK_REC[m[1]]; } })();
+  function savePrefs() {
+    var p = {}; for (var k in prefs) p[k] = prefs[k];
+    if (keptRec) p.rec = keptRec;
+    store.set('prefs', p);
+  }
   function applyPrefs() {
     qt.classList.toggle('hide', !!prefs.hide); $('btnHide').setAttribute('aria-pressed', String(!!prefs.hide));
     if (prefs.qs) qt.style.setProperty('--qs', prefs.qs + 'px'); else qt.style.removeProperty('--qs');
@@ -526,7 +533,7 @@
   $('btnBig').addEventListener('click', function () { fontStep(3); });
   $('btnSmall').addEventListener('click', function () { fontStep(-3); });
   $('selRec').addEventListener('change', function () {
-    prefs.rec = this.value; savePrefs(); nowInfo();
+    keptRec = null; prefs.rec = this.value; savePrefs(); nowInfo();
     if (playing && cur >= 0) playAt(cur);
   });
   $('selRep').addEventListener('change', function () { prefs.rep = this.value; savePrefs(); });
