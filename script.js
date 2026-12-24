@@ -11,4 +11,11 @@
   }
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = String(new Date().getFullYear());
+  // يفتح القائمة المطوية عند الوصول إليها برابط مثل prices.html#international
+  function openTarget() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
 })();

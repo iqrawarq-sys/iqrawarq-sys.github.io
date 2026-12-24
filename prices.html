@@ -7,15 +7,15 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>الباقات والأسعار — أكاديمية اقرأ وارق</title>
 <meta name="description" content="باقات أكاديمية اقرأ وارق لتعليم القرآن الكريم واللغة العربية عن بُعد: حصص فردية 35 دقيقة وحلقات جماعية ساعة، بأسعار لدول الخليج وأمريكا وكندا وبريطانيا وفرنسا وأستراليا، مع باقات خاصة لغير الناطقين بالعربية.">
-<link rel="canonical" href="https://iqrawarq-sys.github.io/prices.html">
+<link rel="canonical" href="https://iqrawarq.com/prices.html">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://iqrawarq-sys.github.io/prices.html">
+<meta property="og:url" content="https://iqrawarq.com/prices.html">
 <meta property="og:title" content="الباقات والأسعار — أكاديمية اقرأ وارق">
 <meta property="og:description" content="معًا نحو جيلٍ بالقرآن يرقى — تعليم القرآن الكريم واللغة العربية عن بُعد.">
 <meta property="og:locale" content="ar_OM">
-<meta property="og:image" content="https://iqrawarq-sys.github.io/assets/og-image.png">
+<meta property="og:image" content="https://iqrawarq.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="شعار أكاديمية اقرأ وارق">
@@ -207,10 +207,10 @@ footer .slogan{font-family:var(--f-display);font-weight:700;color:var(--goldl);f
 .switch{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
 .switch .grp{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
 .switch label{cursor:pointer;padding:10px 20px;border-radius:999px;font-family:var(--f-head);font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;color:var(--soft);transition:background .2s,color .2s}
-#r-g:checked~.switch label[for=r-g],#r-i:checked~.switch label[for=r-i],#t-n:checked~.switch label[for=t-n],#t-x:checked~.switch label[for=t-x]{background:var(--green);color:var(--goldl)}
-#r-g:focus-visible~.switch label[for=r-g],#r-i:focus-visible~.switch label[for=r-i],#t-n:focus-visible~.switch label[for=t-n],#t-x:focus-visible~.switch label[for=t-x]{outline:3px solid var(--gold);outline-offset:2px}
+#v-in:checked~.switch label[for=v-in],#v-ix:checked~.switch label[for=v-ix],#v-gx:checked~.switch label[for=v-gx]{background:var(--green);color:var(--goldl)}
+#v-in:focus-visible~.switch label[for=v-in],#v-ix:focus-visible~.switch label[for=v-ix],#v-gx:focus-visible~.switch label[for=v-gx]{outline:3px solid var(--gold);outline-offset:2px}
 .panel{display:none}
-#r-g:checked~#t-n:checked~.panels .p-gn,#r-g:checked~#t-x:checked~.panels .p-gx,#r-i:checked~#t-n:checked~.panels .p-in,#r-i:checked~#t-x:checked~.panels .p-ix{display:block}
+#v-in:checked~.panels .p-in,#v-ix:checked~.panels .p-ix,#v-gx:checked~.panels .p-gx{display:block}
 .pnote{text-align:center;color:var(--soft);font-size:15px;margin-top:22px}
 .xnote{max-width:760px;margin:12px auto 0;text-align:center;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:14px;padding:10px 16px;font-size:15px}
 .sub{text-align:center;font-size:clamp(24px,3vw,30px);color:var(--green2);margin-top:40px}
@@ -260,6 +260,73 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
 .was s{color:#b0473a;text-decoration-thickness:2px;margin-inline-start:4px}
 .pk .was+.price{margin-top:2px}
 .links a[aria-current]{background:#ffffff1c;color:var(--goldl)}
+/* ترتيب صفحة الأسعار: أسعار عُمان أولًا، والدولية داخل قائمة تُفتح في مكانها */
+.phero.band{padding-block:clamp(30px,4.5vw,56px)}
+#plans.band{padding-top:clamp(24px,3vw,40px)}
+.offer{position:relative;overflow:hidden;flex-wrap:nowrap;justify-content:center;gap:clamp(14px,3vw,34px);max-width:680px;margin:0 auto;padding:14px 26px;border:0;border-radius:24px;text-align:start;color:#12382b;background:linear-gradient(120deg,#e2b84f,#f9e6ae 48%,#dcae42);box-shadow:0 14px 32px #8f6a1f40}
+.offer::before{content:"";position:absolute;inset:6px;border:1.5px solid #0f4c3a59;border-radius:18px;pointer-events:none}
+.offer::after{content:"";position:absolute;inset-block:0;left:-40%;width:26%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-18deg);animation:shine 1.6s ease-out .6s both;pointer-events:none}
+@keyframes shine{to{left:130%}}
+.offer .o-seal{position:relative;flex:none;width:124px;height:124px}
+.o-seal svg{display:block;width:100%;height:100%}
+.offer .o-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7e3a6;font-family:var(--f-head);line-height:1}
+.offer .o-n small{font-size:15px;font-weight:700}
+.offer .o-n b{font:700 34px/1.15 var(--f-head);color:#fff}
+.offer .o-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.5}
+.offer .o-t b{font:700 clamp(29px,4.4vw,40px)/1.35 var(--f-head);color:#0f4c3a}
+.offer .o-t>span{font-weight:500;font-size:17px}
+.offer em{font-style:normal;font-weight:700;font-size:15px;margin-top:5px;padding:2px 14px;border-radius:999px;background:#0f4c3a;color:#f7e3a6}
+.pnote{max-width:720px;margin-inline:auto}
+.pk .btn{background:transparent;color:var(--green2);border:1.5px solid color-mix(in srgb,var(--green2) 55%,transparent);box-shadow:none}
+.pk .btn:hover{background:color-mix(in srgb,var(--green2) 8%,transparent)}
+.pk-hot .btn,.pk-hot .btn:hover{background:var(--green);color:var(--goldl);border-color:var(--green)}
+:root[data-theme=dark] .pk:not(.pk-hot) .btn{color:var(--goldl);border-color:#d9b76580}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pk:not(.pk-hot) .btn{color:var(--goldl);border-color:#d9b76580}}
+.price b{color:var(--green2)}
+:root[data-theme=dark] .price b{color:var(--goldl)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price b{color:var(--goldl)}}
+.pk .ticks{align-content:start}
+.was s{text-decoration-thickness:1px}
+.intl{margin-top:48px;padding:0;background:none;border:0}
+.intl>summary{max-width:560px;margin-inline:auto;align-items:center;padding:14px 24px;border-radius:18px;background:var(--paper);border:1.5px solid var(--gold);color:var(--ink);transition:background .2s}
+.intl>summary:hover{background:color-mix(in srgb,var(--gold) 10%,var(--paper))}
+.intl-t{display:flex;flex-direction:column;line-height:1.5}
+.intl-t b{font-family:var(--f-head);font-size:19px}
+.intl-t small{font-weight:400;font-size:14px;color:var(--soft);text-align:right}
+.intl-in{padding-top:22px}
+.intl-in p{padding-bottom:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .was s{color:#e58a7c}}
+:root[data-theme=dark] .was s{color:#e58a7c}
+.faq .ticks{margin:0 0 14px;color:var(--soft)}
+.faq .tzwrap{margin:0 0 14px}
+.faq .tznote{text-align:start}
+@media(max-width:600px){
+.pk-grid{gap:16px}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;border-radius:22px;padding:20px 18px 18px;text-align:start}
+.pk::before{inset:5px;border-radius:17px}
+.pk h3{grid-area:1/1;font-size:24px}
+.pk .price,.pk .was+.price{grid-area:1/2;margin:0;white-space:nowrap;font-size:17px}
+.price b{font-size:38px}
+.pk .freq{grid-area:2/1/auto/span 2;margin:2px 0 0}
+.pk .eq{grid-area:3/1/auto/span 2;margin:0;min-height:0}
+.pk .was{grid-area:3/1/auto/span 2;margin:0;text-align:end}
+.pk .was-no{grid-row:4;text-align:start}
+.pk .ticks{grid-column:1/-1;margin:10px 0 14px;gap:4px}
+.pk .btn{grid-column:1/-1}
+.sub{margin-top:32px}
+.offer{padding:14px 16px;gap:12px}
+.offer .o-seal{width:clamp(86px,26vw,104px);height:clamp(86px,26vw,104px)}
+.offer .o-n b{font-size:clamp(24px,7.2vw,29px)}
+.offer .o-t b{font-size:clamp(23px,7vw,29px);white-space:nowrap}
+.offer .o-t>span{font-size:clamp(13px,3.7vw,15px)}
+.offer em{font-size:14px}
+.was .w{display:none}
+.wa-float{display:none}
+.inc{gap:0;margin-top:20px}
+.inc div{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 4px}
+.inc div:last-child{border-bottom:0}
+.switch .grp{flex-direction:column}
+}
 </style>
 </head>
 <body>
@@ -295,79 +362,65 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
 <section class="phero band">
   <div class="wrap">
     <h1>الباقات والأسعار</h1>
-    <p class="lead">أسعارٌ عادلة وواضحة، تناسب مكانك ووقتك. ابدأ بحصةٍ تجريبيةٍ مجانية، ثم اختر الباقة التي تلائمك.</p>
-    <ul class="chips" aria-label="مميزات">
-      <li>الحصة الأولى تجريبية مجانًا</li><li>حصة فردية 35 دقيقة</li><li>حلقة جماعية ساعة كاملة</li><li>خطة مكتوبة ومتابعة مستمرة</li>
-    </ul>
+    <p class="lead">ابدأ بحصةٍ تجريبيةٍ مجانية، ثم اختر الباقة التي تلائمك.</p>
   </div>
 </section>
 
 <section class="band" id="plans">
   <div class="wrap">
-    <div class="head">
-      <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-      <h2>اختر منطقتك ونوع الباقة</h2>
-      <p class="lead">باقات القرآن الكريم (تلاوةً وتجويدًا وحفظًا ومراجعة) واللغة العربية بالأسعار نفسها، ثم برنامج الإجازة بالسند المتصل.</p>
+    <div class="offer">
+      <span class="o-seal"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#0f4c3a"><rect x="19" y="19" width="82" height="82" rx="5"/><rect x="19" y="19" width="82" height="82" rx="5" transform="rotate(45 60 60)"/></g><circle cx="60" cy="60" r="41" fill="none" stroke="#e6c97a" stroke-width="1.5"/></svg><span class="o-n"><small>خصم</small> <b>15٪</b></span></span>
+      <span class="o-t"><b>عرض الانطلاق</b> <span>لأول 3 أشهر، لكل مشترك جديد</span> <em>حتى 31 مارس 2027</em></span>
     </div>
-    <input class="sr" type="radio" name="region" id="r-g" checked>
-    <input class="sr" type="radio" name="region" id="r-i">
-    <input class="sr" type="radio" name="type" id="t-n" checked>
-    <input class="sr" type="radio" name="type" id="t-x">
-    <div class="offer"><b>عرض الانطلاق</b><span>خصم 15٪ على الحصص الفردية والحلقات الجماعية لأول 3 أشهر، لكل مشترك جديد حتى 31 مارس 2027</span></div>
-    <div class="switch">
-      <div class="grp" role="group" aria-label="المنطقة"><label for="r-g">دول الخليج</label><label for="r-i">أمريكا وكندا وأوروبا وأستراليا</label></div>
-      <div class="grp" role="group" aria-label="نوع الباقة"><label for="t-n">الناطقون بالعربية</label><label for="t-x">غير الناطقين بالعربية</label></div>
-    </div>
-    <div class="panels">
-      <div class="panel p-gn">
-  <p class="pnote">الأسعار بالريال العُماني بعد خصم الانطلاق، وما يعادلها بالدولار الأمريكي (1 ر.ع ≈ 2.60 دولار). يمكن الدفع بعملة بلدك الخليجية بما يعادلها.</p>
+    <p class="pnote">الأسعار شهرية بالريال العُماني بعد الخصم، وهي واحدة للقرآن الكريم واللغة العربية، وتشمل عُمان ودول الخليج.</p>
+  
   <h3 class="sub">الحصص الفردية — 35 دقيقة</h3>
   <div class="pk-grid"><article class="pk">
   <h3>البداية</h3>
-  <p class="freq">حصة أسبوعيًا · 4 حصص شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>12 ر.ع</bdi></s></p>
+  <p class="freq">حصة أسبوعيًا، 4 حصص شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>12 ر.ع</bdi></s></p>
   <p class="price"><b>10</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 26 دولارًا · 2.5 ر.ع للحصة</p>
+  <p class="eq">≈ 26 دولارًا، 2.5 ر.ع للحصة</p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>خطة دراسية مكتوبة بعد تحديد المستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة منتصف الأسبوع عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>درس أسبوعي في أدبٍ قرآني</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk">
   <h3>الثبات</h3>
-  <p class="freq">حصتان أسبوعيًا · 8 حصص شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>21 ر.ع</bdi></s></p>
+  <p class="freq">حصتان أسبوعيًا، 8 حصص شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>21 ر.ع</bdi></s></p>
   <p class="price"><b>18</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 47 دولارًا · 2.25 ر.ع للحصة</p>
+  <p class="eq">≈ 47 دولارًا، 2.25 ر.ع للحصة</p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «البداية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تصحيح تلاوة مسجّلة بين الحصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>جدول مراجعة أسبوعي للمحفوظ</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AB%D8%A8%D8%A7%D8%AA%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk pk-hot"><span class="tag">الأكثر طلبًا</span>
   <h3>الإتقان</h3>
-  <p class="freq">3 حصص أسبوعيًا · 12 حصة شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>29 ر.ع</bdi></s></p>
+  <p class="freq">3 حصص أسبوعيًا، 12 حصة شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>29 ر.ع</bdi></s></p>
   <p class="price"><b>25</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 65 دولارًا · 2.08 ر.ع للحصة</p>
+  <p class="eq">≈ 65 دولارًا، 2.08 ر.ع للحصة</p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الثبات»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار شهري في الحفظ والتجويد</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري مفصّل لولي الأمر</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AA%D9%82%D8%A7%D9%86%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk"><span class="tag">مكثّفة للحفظ</span>
   <h3>الهمّة</h3>
-  <p class="freq">5 حصص أسبوعيًا · 20 حصة شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>45 ر.ع</bdi></s></p>
+  <p class="freq">5 حصص أسبوعيًا، 20 حصة شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>45 ر.ع</bdi></s></p>
   <p class="price"><b>38</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 99 دولارًا · 1.9 ر.ع للحصة</p>
+  <p class="eq">≈ 99 دولارًا، 1.9 ر.ع للحصة</p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الإتقان»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ورد يومي: حفظ جديد ومراجعة قريبة وبعيدة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة يومية عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار عند ختم كل جزء</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D9%87%D9%85%D9%91%D8%A9%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article></div>
   <h3 class="sub">الحلقات الجماعية — ساعة كاملة</h3>
   <div class="pk-grid pk-grid2"><article class="pk">
   <h3>الحلقة الأسبوعية</h3>
-  <p class="freq">لقاء أسبوعي — ساعة · 4 لقاءات شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>8 ر.ع</bdi></s></p>
+  <p class="freq">لقاء أسبوعي — ساعة، 4 لقاءات شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>8 ر.ع</bdi></s></p>
   <p class="price"><b>7</b> ر.ع<small>/ شهريًا</small></p>
   <p class="eq">≈ 18 دولارًا للطالب</p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>4 إلى 6 طلاب متقاربين في العمر والمستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>حلقات منفصلة للرجال والنساء والأطفال</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>واجب أسبوعي ومتابعة عبر واتساب</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%D8%A9%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%AD%D9%84%D9%82%D8%A9%20%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk">
   <h3>الحلقة المضاعفة</h3>
-  <p class="freq">لقاءان أسبوعيًا — ساعة · 8 لقاءات شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>14 ر.ع</bdi></s></p>
+  <p class="freq">لقاءان أسبوعيًا — ساعة، 8 لقاءات شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>14 ر.ع</bdi></s></p>
   <p class="price"><b>12</b> ر.ع<small>/ شهريًا</small></p>
   <p class="eq">≈ 31 دولارًا للطالب</p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الحلقة الأسبوعية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تسميع فردي لكل طالب داخل الحلقة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
@@ -377,127 +430,60 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
   <p class="pnote">تقرأ الختمة كاملةً، حفظًا أو من المصحف، على معلمٍ مُجاز، في أيّ قراءةٍ أو روايةٍ من القراءات المتواترة. تختلف مدة البرنامج بحسب مستواك ومقدار قراءتك.</p>
   <div class="pk-grid pk-grid2"><article class="pk">
   <h3>الإجازة — 8 حصص</h3>
-  <p class="freq">حصتان أسبوعيًا · 8 حصص شهريًا</p>
-  <p class="was">لا يشمله عرض الانطلاق</p>
+  <p class="freq">حصتان أسبوعيًا، 8 حصص شهريًا</p>
+  <p class="was was-no">لا يشمله عرض الانطلاق</p>
   <p class="price"><b>25</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 65 دولارًا · 3.12 ر.ع للحصة</p>
+  <p class="eq">≈ 65 دولارًا، 3.12 ر.ع للحصة</p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار قبول لتحديد مستوى الإتقان</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>الختمة كاملة بالقراءة أو الرواية التي تختارها</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>مقدار قراءة محدد لكل حصة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>إجازة مكتوبة بالسند المتصل عند الختم</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%20%E2%80%94%208%20%D8%AD%D8%B5%D8%B5%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk"><span class="tag">أسرع للختم</span>
   <h3>الإجازة — 12 حصة</h3>
-  <p class="freq">3 حصص أسبوعيًا · 12 حصة شهريًا</p>
-  <p class="was">لا يشمله عرض الانطلاق</p>
+  <p class="freq">3 حصص أسبوعيًا، 12 حصة شهريًا</p>
+  <p class="was was-no">لا يشمله عرض الانطلاق</p>
   <p class="price"><b>35</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 91 دولارًا · 2.92 ر.ع للحصة</p>
+  <p class="eq">≈ 91 دولارًا، 2.92 ر.ع للحصة</p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في باقة 8 حصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ختمٌ أسرع بنحو الثلث</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة أسبوعية لجودة الأداء</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%20%E2%80%94%2012%20%D8%AD%D8%B5%D8%A9%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article></div>
-</div>
-      <div class="panel p-gx">
-  <p class="pnote">الأسعار بالريال العُماني بعد خصم الانطلاق، وما يعادلها بالدولار الأمريكي (1 ر.ع ≈ 2.60 دولار). يمكن الدفع بعملة بلدك الخليجية بما يعادلها.</p><p class="xnote">باقات غير الناطقين تشمل شرحًا بالإنجليزية عند الحاجة، وتدريبًا خاصًّا على مخارج الحروف العربية، ومواد مكتوبة مُعدّة لهذا المستوى؛ لذلك تزيد قليلًا عن باقات الناطقين.</p>
-  <h3 class="sub">الحصص الفردية — 35 دقيقة</h3>
-  <div class="pk-grid"><article class="pk">
-  <h3>البداية</h3>
-  <p class="freq">حصة أسبوعيًا · 4 حصص شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>14 ر.ع</bdi></s></p>
-  <p class="price"><b>12</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 31 دولارًا · 3 ر.ع للحصة</p>
-  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>خطة دراسية مكتوبة بعد تحديد المستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة منتصف الأسبوع عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>درس أسبوعي في أدبٍ قرآني</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
-  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
-</article><article class="pk">
-  <h3>الثبات</h3>
-  <p class="freq">حصتان أسبوعيًا · 8 حصص شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>25 ر.ع</bdi></s></p>
-  <p class="price"><b>21</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 55 دولارًا · 2.62 ر.ع للحصة</p>
-  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «البداية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تصحيح تلاوة مسجّلة بين الحصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>جدول مراجعة أسبوعي للمحفوظ</span></li></ul>
-  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AB%D8%A8%D8%A7%D8%AA%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
-</article><article class="pk pk-hot"><span class="tag">الأكثر طلبًا</span>
-  <h3>الإتقان</h3>
-  <p class="freq">3 حصص أسبوعيًا · 12 حصة شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>35 ر.ع</bdi></s></p>
-  <p class="price"><b>30</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 78 دولارًا · 2.5 ر.ع للحصة</p>
-  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الثبات»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار شهري في الحفظ والتجويد</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري مفصّل لولي الأمر</span></li></ul>
-  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AA%D9%82%D8%A7%D9%86%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
-</article><article class="pk"><span class="tag">مكثّفة للحفظ</span>
-  <h3>الهمّة</h3>
-  <p class="freq">5 حصص أسبوعيًا · 20 حصة شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>54 ر.ع</bdi></s></p>
-  <p class="price"><b>46</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 120 دولارًا · 2.3 ر.ع للحصة</p>
-  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الإتقان»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ورد يومي: حفظ جديد ومراجعة قريبة وبعيدة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة يومية عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار عند ختم كل جزء</span></li></ul>
-  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D9%87%D9%85%D9%91%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
-</article></div>
-  <h3 class="sub">الحلقات الجماعية — ساعة كاملة</h3>
-  <div class="pk-grid pk-grid2"><article class="pk">
-  <h3>الحلقة الأسبوعية</h3>
-  <p class="freq">لقاء أسبوعي — ساعة · 4 لقاءات شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>10 ر.ع</bdi></s></p>
-  <p class="price"><b>9</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 23 دولارًا للطالب</p>
-  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>4 إلى 6 طلاب متقاربين في العمر والمستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>حلقات منفصلة للرجال والنساء والأطفال</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>واجب أسبوعي ومتابعة عبر واتساب</span></li></ul>
-  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%AD%D9%84%D9%82%D8%A9%20%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
-</article><article class="pk">
-  <h3>الحلقة المضاعفة</h3>
-  <p class="freq">لقاءان أسبوعيًا — ساعة · 8 لقاءات شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>17 ر.ع</bdi></s></p>
-  <p class="price"><b>14</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 36 دولارًا للطالب</p>
-  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الحلقة الأسبوعية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تسميع فردي لكل طالب داخل الحلقة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
-  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%B6%D8%A7%D8%B9%D9%81%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%AD%D9%84%D9%82%D8%A9%20%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
-</article></div>
-  <h3 class="sub">برنامج الإجازة القرآنية بالسند المتصل — فردي 35 دقيقة</h3>
-  <p class="pnote">تقرأ الختمة كاملةً، حفظًا أو من المصحف، على معلمٍ مُجاز، في أيّ قراءةٍ أو روايةٍ من القراءات المتواترة. تختلف مدة البرنامج بحسب مستواك ومقدار قراءتك.</p>
-  <div class="pk-grid pk-grid2"><article class="pk">
-  <h3>الإجازة — 8 حصص</h3>
-  <p class="freq">حصتان أسبوعيًا · 8 حصص شهريًا</p>
-  <p class="was">لا يشمله عرض الانطلاق</p>
-  <p class="price"><b>30</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 78 دولارًا · 3.75 ر.ع للحصة</p>
-  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار قبول لتحديد مستوى الإتقان</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>الختمة كاملة بالقراءة أو الرواية التي تختارها</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>مقدار قراءة محدد لكل حصة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>إجازة مكتوبة بالسند المتصل عند الختم</span></li></ul>
-  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%20%E2%80%94%208%20%D8%AD%D8%B5%D8%B5%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
-</article><article class="pk"><span class="tag">أسرع للختم</span>
-  <h3>الإجازة — 12 حصة</h3>
-  <p class="freq">3 حصص أسبوعيًا · 12 حصة شهريًا</p>
-  <p class="was">لا يشمله عرض الانطلاق</p>
-  <p class="price"><b>42</b> ر.ع<small>/ شهريًا</small></p>
-  <p class="eq">≈ 109 دولارًا · 3.5 ر.ع للحصة</p>
-  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في باقة 8 حصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ختمٌ أسرع بنحو الثلث</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة أسبوعية لجودة الأداء</span></li></ul>
-  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%20%E2%80%94%2012%20%D8%AD%D8%B5%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
-</article></div>
-</div>
+    <details class="intl" id="international">
+      <summary><span class="intl-t"><b>الأسعار الدولية ولغير الناطقين بالعربية</b><small lang="en" dir="ltr">International prices &amp; non-Arabic speakers</small></span></summary>
+      <div class="intl-in">
+        <input class="sr" type="radio" name="plan" id="v-in" checked>
+        <input class="sr" type="radio" name="plan" id="v-ix">
+        <input class="sr" type="radio" name="plan" id="v-gx">
+        <div class="switch"><div class="grp" role="group" aria-label="اختر القائمة"><label for="v-in">دولي، للناطقين بالعربية</label><label for="v-ix">دولي، لغير الناطقين</label><label for="v-gx">الخليج، لغير الناطقين</label></div></div>
+        <div class="panels">
       <div class="panel p-in">
   <p class="pnote">الأسعار بالدولار الأمريكي بعد خصم الانطلاق، وتحتها ما يعادلها تقريبًا بالجنيه الإسترليني واليورو والدولار الكندي والدولار الأسترالي.</p>
   <h3 class="sub">الحصص الفردية — 35 دقيقة</h3>
   <div class="pk-grid"><article class="pk">
   <h3>البداية</h3>
-  <p class="freq">حصة أسبوعيًا · 4 حصص شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$31</bdi></s></p>
+  <p class="freq">حصة أسبوعيًا، 4 حصص شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$31</bdi></s></p>
   <p class="price"><b>$26</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£20 · €22 · C$36 · A$36</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>خطة دراسية مكتوبة بعد تحديد المستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة منتصف الأسبوع عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>درس أسبوعي في أدبٍ قرآني</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk">
   <h3>الثبات</h3>
-  <p class="freq">حصتان أسبوعيًا · 8 حصص شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$56</bdi></s></p>
+  <p class="freq">حصتان أسبوعيًا، 8 حصص شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$56</bdi></s></p>
   <p class="price"><b>$48</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£36 · €41 · C$67 · A$67</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «البداية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تصحيح تلاوة مسجّلة بين الحصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>جدول مراجعة أسبوعي للمحفوظ</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AB%D8%A8%D8%A7%D8%AA%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk pk-hot"><span class="tag">الأكثر طلبًا</span>
   <h3>الإتقان</h3>
-  <p class="freq">3 حصص أسبوعيًا · 12 حصة شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$79</bdi></s></p>
+  <p class="freq">3 حصص أسبوعيًا، 12 حصة شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$79</bdi></s></p>
   <p class="price"><b>$67</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£50 · €58 · C$93 · A$94</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الثبات»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار شهري في الحفظ والتجويد</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري مفصّل لولي الأمر</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AA%D9%82%D8%A7%D9%86%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk"><span class="tag">مكثّفة للحفظ</span>
   <h3>الهمّة</h3>
-  <p class="freq">5 حصص أسبوعيًا · 20 حصة شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$119</bdi></s></p>
+  <p class="freq">5 حصص أسبوعيًا، 20 حصة شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$119</bdi></s></p>
   <p class="price"><b>$101</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£76 · €87 · C$140 · A$141</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الإتقان»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ورد يومي: حفظ جديد ومراجعة قريبة وبعيدة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة يومية عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار عند ختم كل جزء</span></li></ul>
@@ -506,16 +492,16 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
   <h3 class="sub">الحلقات الجماعية — ساعة كاملة</h3>
   <div class="pk-grid pk-grid2"><article class="pk">
   <h3>الحلقة الأسبوعية</h3>
-  <p class="freq">لقاء أسبوعي — ساعة · 4 لقاءات شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$19</bdi></s></p>
+  <p class="freq">لقاء أسبوعي — ساعة، 4 لقاءات شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$19</bdi></s></p>
   <p class="price"><b>$16</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£12 · €14 · C$22 · A$22</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>4 إلى 6 طلاب متقاربين في العمر والمستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>حلقات منفصلة للرجال والنساء والأطفال</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>واجب أسبوعي ومتابعة عبر واتساب</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%D8%A9%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%AD%D9%84%D9%82%D8%A9%20%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk">
   <h3>الحلقة المضاعفة</h3>
-  <p class="freq">لقاءان أسبوعيًا — ساعة · 8 لقاءات شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$35</bdi></s></p>
+  <p class="freq">لقاءان أسبوعيًا — ساعة، 8 لقاءات شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$35</bdi></s></p>
   <p class="price"><b>$30</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£23 · €26 · C$42 · A$42</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الحلقة الأسبوعية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تسميع فردي لكل طالب داخل الحلقة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
@@ -525,16 +511,16 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
   <p class="pnote">تقرأ الختمة كاملةً، حفظًا أو من المصحف، على معلمٍ مُجاز، في أيّ قراءةٍ أو روايةٍ من القراءات المتواترة. تختلف مدة البرنامج بحسب مستواك ومقدار قراءتك.</p>
   <div class="pk-grid pk-grid2"><article class="pk">
   <h3>الإجازة — 8 حصص</h3>
-  <p class="freq">حصتان أسبوعيًا · 8 حصص شهريًا</p>
-  <p class="was">لا يشمله عرض الانطلاق</p>
+  <p class="freq">حصتان أسبوعيًا، 8 حصص شهريًا</p>
+  <p class="was was-no">لا يشمله عرض الانطلاق</p>
   <p class="price"><b>$68</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£51 · €58 · C$95 · A$95</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار قبول لتحديد مستوى الإتقان</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>الختمة كاملة بالقراءة أو الرواية التي تختارها</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>مقدار قراءة محدد لكل حصة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>إجازة مكتوبة بالسند المتصل عند الختم</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%20%E2%80%94%208%20%D8%AD%D8%B5%D8%B5%C2%BB%20%28%D9%84%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk"><span class="tag">أسرع للختم</span>
   <h3>الإجازة — 12 حصة</h3>
-  <p class="freq">3 حصص أسبوعيًا · 12 حصة شهريًا</p>
-  <p class="was">لا يشمله عرض الانطلاق</p>
+  <p class="freq">3 حصص أسبوعيًا، 12 حصة شهريًا</p>
+  <p class="was was-no">لا يشمله عرض الانطلاق</p>
   <p class="price"><b>$95</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£71 · €82 · C$132 · A$133</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في باقة 8 حصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ختمٌ أسرع بنحو الثلث</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة أسبوعية لجودة الأداء</span></li></ul>
@@ -546,32 +532,32 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
   <h3 class="sub">الحصص الفردية — 35 دقيقة</h3>
   <div class="pk-grid"><article class="pk">
   <h3>البداية</h3>
-  <p class="freq">حصة أسبوعيًا · 4 حصص شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$37</bdi></s></p>
+  <p class="freq">حصة أسبوعيًا، 4 حصص شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$37</bdi></s></p>
   <p class="price"><b>$31</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£23 · €27 · C$43 · A$43</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>خطة دراسية مكتوبة بعد تحديد المستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة منتصف الأسبوع عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>درس أسبوعي في أدبٍ قرآني</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk">
   <h3>الثبات</h3>
-  <p class="freq">حصتان أسبوعيًا · 8 حصص شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$67</bdi></s></p>
+  <p class="freq">حصتان أسبوعيًا، 8 حصص شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$67</bdi></s></p>
   <p class="price"><b>$57</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£43 · €49 · C$79 · A$80</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «البداية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تصحيح تلاوة مسجّلة بين الحصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>جدول مراجعة أسبوعي للمحفوظ</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AB%D8%A8%D8%A7%D8%AA%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk pk-hot"><span class="tag">الأكثر طلبًا</span>
   <h3>الإتقان</h3>
-  <p class="freq">3 حصص أسبوعيًا · 12 حصة شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$95</bdi></s></p>
+  <p class="freq">3 حصص أسبوعيًا، 12 حصة شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$95</bdi></s></p>
   <p class="price"><b>$81</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£61 · €70 · C$113 · A$113</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الثبات»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار شهري في الحفظ والتجويد</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري مفصّل لولي الأمر</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AA%D9%82%D8%A7%D9%86%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk"><span class="tag">مكثّفة للحفظ</span>
   <h3>الهمّة</h3>
-  <p class="freq">5 حصص أسبوعيًا · 20 حصة شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$143</bdi></s></p>
+  <p class="freq">5 حصص أسبوعيًا، 20 حصة شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$143</bdi></s></p>
   <p class="price"><b>$122</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£92 · €105 · C$170 · A$171</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الإتقان»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ورد يومي: حفظ جديد ومراجعة قريبة وبعيدة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة يومية عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار عند ختم كل جزء</span></li></ul>
@@ -580,16 +566,16 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
   <h3 class="sub">الحلقات الجماعية — ساعة كاملة</h3>
   <div class="pk-grid pk-grid2"><article class="pk">
   <h3>الحلقة الأسبوعية</h3>
-  <p class="freq">لقاء أسبوعي — ساعة · 4 لقاءات شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$23</bdi></s></p>
+  <p class="freq">لقاء أسبوعي — ساعة، 4 لقاءات شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$23</bdi></s></p>
   <p class="price"><b>$20</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£15 · €17 · C$28 · A$28</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>4 إلى 6 طلاب متقاربين في العمر والمستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>حلقات منفصلة للرجال والنساء والأطفال</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>واجب أسبوعي ومتابعة عبر واتساب</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%AD%D9%84%D9%82%D8%A9%20%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk">
   <h3>الحلقة المضاعفة</h3>
-  <p class="freq">لقاءان أسبوعيًا — ساعة · 8 لقاءات شهريًا</p>
-  <p class="was">السعر الأساسي <s><bdi>$42</bdi></s></p>
+  <p class="freq">لقاءان أسبوعيًا — ساعة، 8 لقاءات شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>$42</bdi></s></p>
   <p class="price"><b>$36</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£27 · €31 · C$50 · A$50</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الحلقة الأسبوعية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تسميع فردي لكل طالب داخل الحلقة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
@@ -599,23 +585,99 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
   <p class="pnote">تقرأ الختمة كاملةً، حفظًا أو من المصحف، على معلمٍ مُجاز، في أيّ قراءةٍ أو روايةٍ من القراءات المتواترة. تختلف مدة البرنامج بحسب مستواك ومقدار قراءتك.</p>
   <div class="pk-grid pk-grid2"><article class="pk">
   <h3>الإجازة — 8 حصص</h3>
-  <p class="freq">حصتان أسبوعيًا · 8 حصص شهريًا</p>
-  <p class="was">لا يشمله عرض الانطلاق</p>
+  <p class="freq">حصتان أسبوعيًا، 8 حصص شهريًا</p>
+  <p class="was was-no">لا يشمله عرض الانطلاق</p>
   <p class="price"><b>$82</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£62 · €71 · C$114 · A$115</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار قبول لتحديد مستوى الإتقان</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>الختمة كاملة بالقراءة أو الرواية التي تختارها</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>مقدار قراءة محدد لكل حصة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>إجازة مكتوبة بالسند المتصل عند الختم</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%20%E2%80%94%208%20%D8%AD%D8%B5%D8%B5%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article><article class="pk"><span class="tag">أسرع للختم</span>
   <h3>الإجازة — 12 حصة</h3>
-  <p class="freq">3 حصص أسبوعيًا · 12 حصة شهريًا</p>
-  <p class="was">لا يشمله عرض الانطلاق</p>
+  <p class="freq">3 حصص أسبوعيًا، 12 حصة شهريًا</p>
+  <p class="was was-no">لا يشمله عرض الانطلاق</p>
   <p class="price"><b>$114</b><small>/ شهريًا</small></p>
   <p class="eq"><span dir="ltr">£86 · €98 · C$158 · A$160</span></p>
   <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في باقة 8 حصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ختمٌ أسرع بنحو الثلث</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة أسبوعية لجودة الأداء</span></li></ul>
   <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%20%E2%80%94%2012%20%D8%AD%D8%B5%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%29%20%E2%80%94%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20%D9%88%D9%83%D9%86%D8%AF%D8%A7%20%D9%88%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%20%D9%88%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
 </article></div>
 </div>
-    </div>
+      <div class="panel p-gx">
+  <p class="pnote">الأسعار بالريال العُماني بعد خصم الانطلاق، وما يعادلها بالدولار الأمريكي (1 ر.ع ≈ 2.60 دولار). يمكن الدفع بعملة بلدك الخليجية بما يعادلها.</p><p class="xnote">باقات غير الناطقين تشمل شرحًا بالإنجليزية عند الحاجة، وتدريبًا خاصًّا على مخارج الحروف العربية، ومواد مكتوبة مُعدّة لهذا المستوى؛ لذلك تزيد قليلًا عن باقات الناطقين.</p>
+  <h3 class="sub">الحصص الفردية — 35 دقيقة</h3>
+  <div class="pk-grid"><article class="pk">
+  <h3>البداية</h3>
+  <p class="freq">حصة أسبوعيًا، 4 حصص شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>14 ر.ع</bdi></s></p>
+  <p class="price"><b>12</b> ر.ع<small>/ شهريًا</small></p>
+  <p class="eq">≈ 31 دولارًا، 3 ر.ع للحصة</p>
+  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>خطة دراسية مكتوبة بعد تحديد المستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة منتصف الأسبوع عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>درس أسبوعي في أدبٍ قرآني</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
+  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
+</article><article class="pk">
+  <h3>الثبات</h3>
+  <p class="freq">حصتان أسبوعيًا، 8 حصص شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>25 ر.ع</bdi></s></p>
+  <p class="price"><b>21</b> ر.ع<small>/ شهريًا</small></p>
+  <p class="eq">≈ 55 دولارًا، 2.62 ر.ع للحصة</p>
+  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «البداية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تصحيح تلاوة مسجّلة بين الحصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>جدول مراجعة أسبوعي للمحفوظ</span></li></ul>
+  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AB%D8%A8%D8%A7%D8%AA%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
+</article><article class="pk pk-hot"><span class="tag">الأكثر طلبًا</span>
+  <h3>الإتقان</h3>
+  <p class="freq">3 حصص أسبوعيًا، 12 حصة شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>35 ر.ع</bdi></s></p>
+  <p class="price"><b>30</b> ر.ع<small>/ شهريًا</small></p>
+  <p class="eq">≈ 78 دولارًا، 2.5 ر.ع للحصة</p>
+  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الثبات»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار شهري في الحفظ والتجويد</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري مفصّل لولي الأمر</span></li></ul>
+  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AA%D9%82%D8%A7%D9%86%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
+</article><article class="pk"><span class="tag">مكثّفة للحفظ</span>
+  <h3>الهمّة</h3>
+  <p class="freq">5 حصص أسبوعيًا، 20 حصة شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>54 ر.ع</bdi></s></p>
+  <p class="price"><b>46</b> ر.ع<small>/ شهريًا</small></p>
+  <p class="eq">≈ 120 دولارًا، 2.3 ر.ع للحصة</p>
+  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الإتقان»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ورد يومي: حفظ جديد ومراجعة قريبة وبعيدة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة يومية عبر واتساب</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار عند ختم كل جزء</span></li></ul>
+  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D9%87%D9%85%D9%91%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
+</article></div>
+  <h3 class="sub">الحلقات الجماعية — ساعة كاملة</h3>
+  <div class="pk-grid pk-grid2"><article class="pk">
+  <h3>الحلقة الأسبوعية</h3>
+  <p class="freq">لقاء أسبوعي — ساعة، 4 لقاءات شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>10 ر.ع</bdi></s></p>
+  <p class="price"><b>9</b> ر.ع<small>/ شهريًا</small></p>
+  <p class="eq">≈ 23 دولارًا للطالب</p>
+  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>4 إلى 6 طلاب متقاربين في العمر والمستوى</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>حلقات منفصلة للرجال والنساء والأطفال</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>واجب أسبوعي ومتابعة عبر واتساب</span></li></ul>
+  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%AD%D9%84%D9%82%D8%A9%20%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
+</article><article class="pk">
+  <h3>الحلقة المضاعفة</h3>
+  <p class="freq">لقاءان أسبوعيًا — ساعة، 8 لقاءات شهريًا</p>
+  <p class="was"><span class="w">السعر الأساسي</span> <s><bdi>17 ر.ع</bdi></s></p>
+  <p class="price"><b>14</b> ر.ع<small>/ شهريًا</small></p>
+  <p class="eq">≈ 36 دولارًا للطالب</p>
+  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في «الحلقة الأسبوعية»</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تسميع فردي لكل طالب داخل الحلقة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>تقرير شهري بالمستوى</span></li></ul>
+  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%B6%D8%A7%D8%B9%D9%81%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%AD%D9%84%D9%82%D8%A9%20%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
+</article></div>
+  <h3 class="sub">برنامج الإجازة القرآنية بالسند المتصل — فردي 35 دقيقة</h3>
+  <p class="pnote">تقرأ الختمة كاملةً، حفظًا أو من المصحف، على معلمٍ مُجاز، في أيّ قراءةٍ أو روايةٍ من القراءات المتواترة. تختلف مدة البرنامج بحسب مستواك ومقدار قراءتك.</p>
+  <div class="pk-grid pk-grid2"><article class="pk">
+  <h3>الإجازة — 8 حصص</h3>
+  <p class="freq">حصتان أسبوعيًا، 8 حصص شهريًا</p>
+  <p class="was was-no">لا يشمله عرض الانطلاق</p>
+  <p class="price"><b>30</b> ر.ع<small>/ شهريًا</small></p>
+  <p class="eq">≈ 78 دولارًا، 3.75 ر.ع للحصة</p>
+  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>اختبار قبول لتحديد مستوى الإتقان</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>الختمة كاملة بالقراءة أو الرواية التي تختارها</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>مقدار قراءة محدد لكل حصة</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>إجازة مكتوبة بالسند المتصل عند الختم</span></li></ul>
+  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%20%E2%80%94%208%20%D8%AD%D8%B5%D8%B5%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
+</article><article class="pk"><span class="tag">أسرع للختم</span>
+  <h3>الإجازة — 12 حصة</h3>
+  <p class="freq">3 حصص أسبوعيًا، 12 حصة شهريًا</p>
+  <p class="was was-no">لا يشمله عرض الانطلاق</p>
+  <p class="price"><b>42</b> ر.ع<small>/ شهريًا</small></p>
+  <p class="eq">≈ 109 دولارًا، 3.5 ر.ع للحصة</p>
+  <ul class="ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg><span>كل ما في باقة 8 حصص</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>ختمٌ أسرع بنحو الثلث</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>متابعة أسبوعية لجودة الأداء</span></li></ul>
+  <a class="btn btn-wa" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%20%E2%80%94%2012%20%D8%AD%D8%B5%D8%A9%C2%BB%20%28%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9%29%20%E2%80%94%20%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D8%8C%20%D9%85%D8%B9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%8C%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#wa"/></svg>اشترك عبر واتساب</a>
+</article></div>
+</div>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -637,40 +699,34 @@ td[dir=ltr]{text-align:center;font-weight:700;color:var(--gold)}
   </div>
 </section>
 
-<section class="band" id="times">
+<section class="band" id="policy">
   <div class="wrap">
     <div class="head">
       <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-      <h2>المواعيد حسب بلدك</h2>
-      <p class="lead">نعمل بتوقيت مسقط (غرينتش +4)، ونرتّب حصتك في وقتٍ مريحٍ لك أينما كنت.</p>
+      <h2>قبل أن تشترك</h2>
     </div>
-    <div class="tzwrap">
+    <div class="faq">
+      <details><summary>كيف أدفع الاشتراك؟</summary><p>الاشتراك شهري ويُدفع مقدمًا، ونرتّب معك طريقة الدفع المناسبة عند الحجز. ويمكن الدفع بعملة بلدك الخليجية بما يعادل الريال العُماني (1 ر.ع ≈ 2.60 دولار).</p></details>
+      <details><summary>ماذا لو اعتذرتُ عن حصة؟</summary><p>تُعوَّض الحصة إذا أُبلغنا بالاعتذار قبل موعدها بـ 6 ساعات على الأقل، خلال الشهر نفسه.</p></details>
+      <details><summary>هل يمكنني تغيير الباقة؟</summary><p>نعم، يمكنك الانتقال إلى باقةٍ أعلى أو أقل مع بداية كل شهر.</p></details>
+      <details><summary>هل توجد خصومات أخرى؟</summary>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>العائلة:</b> 10٪ للفرد الثاني من الأسرة، و15٪ للثالث فأكثر.</span></li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>الاشتراك الطويل:</b> 5٪ عند دفع 3 أشهر مقدمًا، و10٪ عند دفع 6 أشهر.</span></li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>ادعُ صديقًا:</b> حصتان فرديتان مجانًا لك عند اشتراك كل شخصٍ تدعوه.</span></li>
+        </ul>
+        <p>لا تُجمع الخصومات على الاشتراك نفسه، ويُطبَّق لك الخصم الأعلى. وعرض الانطلاق لا يشمل برنامج الإجازة.</p></details>
+      <details id="times"><summary>ما المواعيد المتاحة في بلدي؟</summary>
+        <p>في عُمان: من 4 إلى 9 مساءً. ونعمل بتوقيت مسقط (غرينتش +4)، ونرتّب حصتك في وقتٍ مريحٍ لك أينما كنت.</p>
+        <div class="tzwrap">
       <table>
         <thead><tr><th scope="col">البلد</th><th scope="col">غرينتش شتاءً</th><th scope="col">غرينتش صيفًا</th><th scope="col">الفرق عن مسقط</th><th scope="col">أوقات مقترحة بتوقيتك</th><th scope="col">ما يقابلها في مسقط (شتاءً)</th></tr></thead>
-        <tbody><tr><th scope="row">عُمان، الإمارات</th><td dir="ltr">+4</td><td dir="ltr">+4</td><td>التوقيت نفسه</td><td>4 – 9 مساءً</td><td>4 – 9 مساءً</td></tr><tr><th scope="row">السعودية، قطر، الكويت، البحرين</th><td dir="ltr">+3</td><td dir="ltr">+3</td><td>مسقط تسبق بساعة</td><td>4 – 9 مساءً</td><td>5 – 10 مساءً</td></tr><tr><th scope="row">بريطانيا (لندن)</th><td dir="ltr">0</td><td dir="ltr">+1</td><td>مسقط تسبق 4 ساعات (3 صيفًا)</td><td>5 – 8 مساءً، وصباح السبت والأحد</td><td>9 مساءً – 12 ليلًا · 1 – 4 ظهرًا</td></tr><tr><th scope="row">فرنسا (باريس)</th><td dir="ltr">+1</td><td dir="ltr">+2</td><td>مسقط تسبق 3 ساعات (ساعتين صيفًا)</td><td>5 – 8 مساءً، وصباح السبت والأحد</td><td>8 – 11 مساءً · 12 – 3 ظهرًا</td></tr><tr><th scope="row">أمريكا وكندا — الساحل الشرقي (نيويورك، تورونتو)</th><td dir="ltr">−5</td><td dir="ltr">−4</td><td>مسقط تسبق 9 ساعات (8 صيفًا)</td><td>8 – 9 مساءً، و8 – 11 صباح السبت والأحد</td><td>5 – 6 فجرًا · 5 – 8 مساءً</td></tr><tr><th scope="row">أمريكا — الوسط (شيكاغو، هيوستن)</th><td dir="ltr">−6</td><td dir="ltr">−5</td><td>مسقط تسبق 10 ساعات (9 صيفًا)</td><td>7 – 8 مساءً، و8 – 11 صباح السبت والأحد</td><td>5 – 6 فجرًا · 6 – 9 مساءً</td></tr><tr><th scope="row">أمريكا وكندا — الساحل الغربي (لوس أنجلوس، فانكوفر)</th><td dir="ltr">−8</td><td dir="ltr">−7</td><td>مسقط تسبق 12 ساعة (11 صيفًا)</td><td>5 – 8 مساءً، و8 – 10 صباح السبت والأحد</td><td>5 – 8 صباحًا · 8 – 10 مساءً</td></tr><tr><th scope="row">أستراليا — الشرق (سيدني، ملبورن)</th><td dir="ltr">+10</td><td dir="ltr">+11</td><td>سيدني تسبق مسقط 6 ساعات (7 في صيفهم)</td><td>4 – 7 مساءً</td><td>9 صباحًا – 12 ظهرًا</td></tr><tr><th scope="row">أستراليا — الغرب (بيرث)</th><td dir="ltr">+8</td><td dir="ltr">+8</td><td>بيرث تسبق مسقط 4 ساعات</td><td>4 – 7 مساءً</td><td>12 – 3 ظهرًا</td></tr></tbody>
+        <tbody><tr><th scope="row">عُمان، الإمارات</th><td dir="ltr">+4</td><td dir="ltr">+4</td><td>التوقيت نفسه</td><td>4 – 9 مساءً</td><td>4 – 9 مساءً</td></tr><tr><th scope="row">السعودية، قطر، الكويت، البحرين</th><td dir="ltr">+3</td><td dir="ltr">+3</td><td>مسقط تسبق بساعة</td><td>4 – 9 مساءً</td><td>5 – 10 مساءً</td></tr><tr><th scope="row">بريطانيا (لندن)</th><td dir="ltr">0</td><td dir="ltr">+1</td><td>مسقط تسبق 4 ساعات (3 صيفًا)</td><td>5 – 8 مساءً، وصباح السبت والأحد</td><td>9 مساءً – 12 ليلًا، 1 – 4 ظهرًا</td></tr><tr><th scope="row">فرنسا (باريس)</th><td dir="ltr">+1</td><td dir="ltr">+2</td><td>مسقط تسبق 3 ساعات (ساعتين صيفًا)</td><td>5 – 8 مساءً، وصباح السبت والأحد</td><td>8 – 11 مساءً، 12 – 3 ظهرًا</td></tr><tr><th scope="row">أمريكا وكندا — الساحل الشرقي (نيويورك، تورونتو)</th><td dir="ltr">−5</td><td dir="ltr">−4</td><td>مسقط تسبق 9 ساعات (8 صيفًا)</td><td>8 – 9 مساءً، و8 – 11 صباح السبت والأحد</td><td>5 – 6 فجرًا، 5 – 8 مساءً</td></tr><tr><th scope="row">أمريكا — الوسط (شيكاغو، هيوستن)</th><td dir="ltr">−6</td><td dir="ltr">−5</td><td>مسقط تسبق 10 ساعات (9 صيفًا)</td><td>7 – 8 مساءً، و8 – 11 صباح السبت والأحد</td><td>5 – 6 فجرًا، 6 – 9 مساءً</td></tr><tr><th scope="row">أمريكا وكندا — الساحل الغربي (لوس أنجلوس، فانكوفر)</th><td dir="ltr">−8</td><td dir="ltr">−7</td><td>مسقط تسبق 12 ساعة (11 صيفًا)</td><td>5 – 8 مساءً، و8 – 10 صباح السبت والأحد</td><td>5 – 8 صباحًا، 8 – 10 مساءً</td></tr><tr><th scope="row">أستراليا — الشرق (سيدني، ملبورن)</th><td dir="ltr">+10</td><td dir="ltr">+11</td><td>سيدني تسبق مسقط 6 ساعات (7 في صيفهم)</td><td>4 – 7 مساءً</td><td>9 صباحًا – 12 ظهرًا</td></tr><tr><th scope="row">أستراليا — الغرب (بيرث)</th><td dir="ltr">+8</td><td dir="ltr">+8</td><td>بيرث تسبق مسقط 4 ساعات</td><td>4 – 7 مساءً</td><td>12 – 3 ظهرًا</td></tr></tbody>
       </table>
     </div>
     <p class="tznote">التوقيت الصيفي: في أمريكا وكندا من الأحد الثاني من مارس إلى الأحد الأول من نوفمبر، وفي بريطانيا وفرنسا من الأحد الأخير من مارس إلى الأحد الأخير من أكتوبر، وفي شرق أستراليا من الأحد الأول من أكتوبر إلى الأحد الأول من أبريل. عُمان ودول الخليج وغرب أستراليا لا تغيّر ساعاتها. نؤكد لك موعد كل حصة بتوقيتك وتوقيت مسقط معًا عند الحجز.</p>
-  </div>
-</section>
-
-<section class="band" id="policy" style="background:var(--paper);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <div class="head">
-      <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-      <h2>الخصومات والسياسات</h2>
+      </details>
     </div>
-    <ul class="pol">
-      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>الحصة التجريبية مجانًا:</b> نحدّد فيها مستواك وهدفك قبل أيّ التزام.</span></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>عرض الانطلاق:</b> خصم 15٪ لأول 3 أشهر لكل مشترك جديد حتى 31 مارس 2027، ولا يشمل برنامج الإجازة.</span></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>خصم العائلة:</b> 10٪ للفرد الثاني من الأسرة، و15٪ للثالث فأكثر.</span></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>الاشتراك الطويل:</b> خصم 5٪ عند دفع 3 أشهر مقدمًا، و10٪ عند دفع 6 أشهر.</span></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>ادعُ صديقًا:</b> حصتان فرديتان مجانًا لك عند اشتراك كل شخصٍ تدعوه.</span></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>ملاحظة:</b> لا تُجمع الخصومات على الاشتراك نفسه، ويُطبَّق لك الخصم الأعلى.</span></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>الدفع:</b> الاشتراك شهري ويُدفع مقدمًا، ونرتّب معك طريقة الدفع المناسبة عند الحجز.</span></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>تعويض الحصص:</b> تُعوَّض الحصة إذا أُبلغنا بالاعتذار قبل موعدها بـ 6 ساعات على الأقل، خلال الشهر نفسه.</span></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>تغيير الباقة:</b> يمكنك الانتقال إلى باقةٍ أعلى أو أقل مع بداية كل شهر.</span></li>
-    </ul>
   </div>
 </section>
 
