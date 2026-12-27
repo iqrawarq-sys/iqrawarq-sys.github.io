@@ -658,7 +658,7 @@ async function medalPNG(st){
   const gg = x.createLinearGradient(0, y - f, 0, y); gg.addColorStop(0, '#e3b23c'); gg.addColorStop(1, '#9c6d12'); x.fillStyle = gg; x.fillText(hero, W / 2, y); y += 78; }
  else y += 10;
  x.fillStyle = '#0f4c3a'; x.font = '700 52px Messiri'; x.fillText('أحسنت، بارك الله فيك', W / 2, y); y += 74;
- x.fillStyle = '#5b4a2a'; x.font = '700 40px Plex'; x.fillText(`${cur.name}  —  ${AR(score)} / ${AR(qs.length)}`, W / 2, y); y += 30;
+ x.fillStyle = '#5b4a2a'; { let f = 40; do { x.font = `700 ${f}px Plex`; f -= 2; } while (f > 24 && x.measureText(`${cur.name}  —  ${AR(score)} / ${AR(qs.length)}`).width > 490); } x.fillText(`${cur.name}  —  ${AR(score)} / ${AR(qs.length)}`, W / 2, y); y += 30;
  const starP = (sx, sy, R, on) => { x.beginPath(); for (let k = 0; k < 10; k++){ const rr2 = k % 2 ? R * .45 : R, t = -Math.PI / 2 + k * Math.PI / 5; x.lineTo(sx + rr2 * Math.cos(t), sy + rr2 * Math.sin(t)); } x.closePath(); x.fillStyle = on ? '#e0b44c' : '#e9e1cc'; x.fill(); };
  [0, 1, 2].forEach(k => starP(W / 2 + (k - 1) * 76, y + 28, 30, (2 - k) < st)); y += 104;
  // رمز الموقع (QR): https://iqrawarq.com
