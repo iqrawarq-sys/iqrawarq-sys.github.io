@@ -285,13 +285,13 @@ body.fs .foot{display:none}
 }
 @media (hover:none){.set:hover,.op:hover,.btn:hover,.foot a:hover{transform:none!important}}
 .lv.nm{margin-top:6px;align-items:center;gap:8px}
-#nm{font:700 15px Plex,sans-serif;border:2px solid var(--goldl);border-radius:20px;padding:4px 14px;width:150px;background:#fff;color:var(--ink);outline:none}
+#nm{font:700 15px Plex,sans-serif;border:2px solid var(--goldl);border-radius:20px;padding:4px 14px;width:300px;max-width:100%;background:#fff;color:var(--ink);outline:none}
 #nm:focus{border-color:var(--g2)}
-.nmc{display:inline-flex;flex-wrap:wrap;gap:6px}
+.nmc{display:inline-flex;flex-wrap:wrap;gap:6px;max-width:100%}.nmchip{max-width:100%}.nmb{min-width:0;overflow-wrap:anywhere}
 .nmchip{display:inline-flex;align-items:center;background:var(--paper);border:2px solid var(--goldl);border-radius:20px;overflow:hidden}
 .nmchip.on{background:linear-gradient(160deg,#1d6b52,#0f4c3a);border-color:#0f4c3a}.nmchip.on .nmb,.nmchip.on .nmx{color:#fff}
 .nmb{font:700 14px Plex,sans-serif;color:var(--g);padding:2px 4px 2px 10px}.nmx{font:700 16px Plex,sans-serif;color:#a3392a;padding:0 9px 0 4px;opacity:.7}
-.mname{margin-top:4px;font-family:Messiri;font-weight:700;font-size:clamp(26px,7vw,38px);line-height:1.2;background:linear-gradient(180deg,#e3b23c,#9c6d12);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mname{margin-top:4px;font-family:Messiri;font-weight:700;font-size:clamp(26px,7vw,38px);line-height:1.2;background:linear-gradient(180deg,#e3b23c,#9c6d12);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:100%;padding:0 6px;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 .mdl{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 .mbtn{display:inline-flex;align-items:center;gap:6px;font:700 15px Plex,sans-serif;color:var(--g);background:var(--paper);border:2px solid var(--gold);border-radius:20px;padding:4px 14px}
 .mbtn svg{width:17px;height:17px}
@@ -400,7 +400,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .lv.rs{margin:0 0 8px}
  .lv.nm{margin:0 0 10px;gap:6px;flex-wrap:wrap}
  .lv.nm .rsl{font-size:14px;margin:0}
- #nm{width:auto;flex:1 1 120px;max-width:190px;min-width:0}
+ #nm{width:auto;flex:1 1 180px;max-width:none;min-width:0}
  /* شاشة النتيجة: الدرجة والأزرار في الشاشة الأولى */
  .res{padding:10px 12px!important}
  .medal{width:min(176px,44vw)}
@@ -436,7 +436,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="hero"><h1>مراقي اقرأ وارق</h1><div class="orn">✦ ✦ ✦</div><div class="scope"><span>الفاتحة وقصار السور</span><em>المرقاة الأولى، ٤ جولات مجانية — جرّب الآن</em></div><a class="mqlink" href="../maraqi.html"><img src="../assets/icons/maraqi.webp" alt="" width="40" height="40">اكتشف مسارات المراقي: الكهف وقصة آدم <b>←</b></a><div class="cats"><i style="--c:#0f4c3a">حفظ</i><i style="--c:#1f5f86">معانٍ</i><i style="--c:#b23a2b">قصص</i><i style="--c:#6b4fa0">سلوك</i><i style="--c:#b8860b">أعداد</i><i style="--c:#16775a">تجويد</i><i style="--c:#8a3d6b">ألغاز</i></div></div>
   <div class="lv" id="lvChips"></div>
   <div class="lv rs" id="rsChips"></div>
-  <div class="lv nm"><span class="rsl">اسم البطل (اختياري):</span><input id="nm" type="search" maxlength="24" placeholder="مثال: أنس" autocomplete="off"><span id="nmChips" class="nmc"></span></div>
+  <div class="lv nm"><span class="rsl">اسم البطل (اختياري):</span><input id="nm" type="search" maxlength="60" placeholder="مثال: أنس" autocomplete="off"><span id="nmChips" class="nmc"></span></div>
   <div class="secbar" id="secbar"><div class="tabs" id="tabs"></div><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ابحث عن سورة…" autocomplete="off"></label></div>
   <div class="sets" id="sets"></div>
   <div class="promo" id="promo"><div><b>التحدّي الكامل: ٤٤ جولة و٨٦٢ سؤالًا في جزء عمّ</b><span>حصريًّا لطلاب أكاديمية اقرأ وارق، مع معلّمٍ يرافق ابنك في الحفظ والتجويد والفهم</span></div><a class="pbtn" href="https://wa.me/96875542204?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D9%86%D8%A7%20%D8%AA%D8%AD%D8%AF%D9%91%D9%8A%20%D8%A7%D9%82%D8%B1%D8%A3%20%D9%88%D8%A7%D8%B1%D9%82%20%D9%88%D9%86%D9%88%D8%AF%D9%91%20%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9" target="_blank" rel="noopener"><i class="pwa"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M16 6.6a9.4 9.4 0 0 0-8.1 14.2L6.6 25.4l4.7-1.2A9.4 9.4 0 1 0 16 6.6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12.9 10.9c.3 0 .5 0 .7.5l.9 2.1c.1.3 0 .5-.1.7l-.7.8c-.2.2-.2.4-.1.6.9 1.7 2.2 2.9 3.9 3.7.2.1.5.1.6-.1l.9-1.1c.2-.2.4-.3.7-.2l2.1 1c.3.1.4.3.4.5 0 .6-.3 1.6-1.2 2.1-.8.4-1.8.5-2.7.2-1.4-.4-3.2-1.3-4.8-2.9-1.6-1.6-2.7-3.5-3-5-.2-.9 0-1.8.5-2.5.4-.5.9-.9 1.3-.9z" fill="#fff"/></svg></i>احجز حصة تجريبية</a></div>
@@ -654,7 +654,7 @@ async function medalPNG(st){
  const md = await img(MEDAL); if (md) x.drawImage(md, mx, my, mw, mh);
  // الاسم
  let y = my + mh + 64;
- if (hero){ let f = 96; x.font = `700 ${f}px Messiri`; while (x.measureText(hero).width > 860 && f > 40){ f -= 4; x.font = `700 ${f}px Messiri`; }
+ if (hero){ let f = 96; x.font = `700 ${f}px Messiri`; while (x.measureText(hero).width > 860 && f > 24){ f -= 4; x.font = `700 ${f}px Messiri`; }
   const gg = x.createLinearGradient(0, y - f, 0, y); gg.addColorStop(0, '#e3b23c'); gg.addColorStop(1, '#9c6d12'); x.fillStyle = gg; x.fillText(hero, W / 2, y); y += 78; }
  else y += 10;
  x.fillStyle = '#0f4c3a'; x.font = '700 52px Messiri'; x.fillText('أحسنت، بارك الله فيك', W / 2, y); y += 74;
