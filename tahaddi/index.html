@@ -650,10 +650,10 @@ async function medalPNG(st){
  const logo = await img(LOGO_T); if (logo){ const h = 120, w = logo.width * h / logo.height; x.drawImage(logo, W / 2 - w / 2, 70, w, h); }
  x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
  x.fillStyle = '#0f4c3a'; x.font = '700 58px Messiri'; x.fillText('مراقي اقرأ وارق', W / 2, 262);
- const mw = 500, mh = Math.round(mw * 842 / 800), mx = W / 2 - mw / 2, my = 322;
+ const mw = 500, mh = Math.round(mw * 842 / 800), mx = W / 2 - mw / 2, my = 376;
  const md = await img(MEDAL); if (md) x.drawImage(md, mx, my, mw, mh);
  // الاسم
- let y = my + mh + 64;
+ let y = my + mh + 14;
  if (hero){ let f = 96; x.font = `700 ${f}px Messiri`; while (x.measureText(hero).width > 860 && f > 24){ f -= 4; x.font = `700 ${f}px Messiri`; }
   const gg = x.createLinearGradient(0, y - f, 0, y); gg.addColorStop(0, '#e3b23c'); gg.addColorStop(1, '#9c6d12'); x.fillStyle = gg; x.fillText(hero, W / 2, y); y += 78; }
  else y += 10;
@@ -661,6 +661,10 @@ async function medalPNG(st){
  x.fillStyle = '#5b4a2a'; x.font = '700 40px Plex'; x.fillText(`${cur.name}  —  ${AR(score)} / ${AR(qs.length)}`, W / 2, y); y += 30;
  const starP = (sx, sy, R, on) => { x.beginPath(); for (let k = 0; k < 10; k++){ const rr2 = k % 2 ? R * .45 : R, t = -Math.PI / 2 + k * Math.PI / 5; x.lineTo(sx + rr2 * Math.cos(t), sy + rr2 * Math.sin(t)); } x.closePath(); x.fillStyle = on ? '#e0b44c' : '#e9e1cc'; x.fill(); };
  [0, 1, 2].forEach(k => starP(W / 2 + (k - 1) * 76, y + 28, 30, (2 - k) < st)); y += 104;
+ // رمز الموقع (QR): https://iqrawarq.com
+ { const Q = '1fccc7f,1052841,175c55d,175bb5d,174b85d,1044d41,1fd557f,19400,1055fce,636ebe,15cf66b,10226d9,56be61,14bc3a2,15ef37b,111a52d,14ee3f4,19910,1fc2151,1045b11,17417f7,17446c3,174700d,1046771,1fdcd49'.split(','), n = 25, m = 5, z = n * m, qx = 118, qy = 1052;
+  x.fillStyle = '#fffdf7'; x.beginPath(); x.roundRect ? x.roundRect(qx - 20, qy - 20, z + 40, z + 40, 14) : x.rect(qx - 20, qy - 20, z + 40, z + 40); x.fill(); x.lineWidth = 2.5; x.strokeStyle = '#c9972f'; x.stroke();
+  x.fillStyle = '#0f4c3a'; Q.forEach((h, a) => { const b = parseInt(h, 16).toString(2).padStart(n, '0'); for (let k = 0; k < n; k++) if (b[k] === '1') x.fillRect(qx + k * m, qy + a * m, m, m); }); }
  x.fillStyle = '#8a7650'; x.font = '700 30px Plex'; x.fillText(new Date().toLocaleDateString('ar-OM', {year: 'numeric', month: 'long', day: 'numeric'}), W / 2, y);
  { const IC = [[ICON_GL, 'iqrawarq.com'], [ICON_WA, '+968 7554 2204'], [ICON_IG, '@iqrawarq1']];
   const ims = await Promise.all(IC.map(c => img('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c[0]))));
