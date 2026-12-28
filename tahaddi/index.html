@@ -677,10 +677,6 @@ async function medalPNG(st){
  x.fillStyle = '#5b4a2a'; { let f = 40; do { x.font = `700 ${f}px Plex`; f -= 2; } while (f > 24 && x.measureText(`${cur.name}  —  ${AR(score)} / ${AR(qs.length)}`).width > 490); } x.fillText(`${cur.name}  —  ${AR(score)} / ${AR(qs.length)}`, W / 2, y); y += 30;
  const starP = (sx, sy, R, on) => { x.beginPath(); for (let k = 0; k < 10; k++){ const rr2 = k % 2 ? R * .45 : R, t = -Math.PI / 2 + k * Math.PI / 5; x.lineTo(sx + rr2 * Math.cos(t), sy + rr2 * Math.sin(t)); } x.closePath(); x.fillStyle = on ? '#e0b44c' : '#e9e1cc'; x.fill(); };
  [0, 1, 2].forEach(k => starP(W / 2 + (k - 1) * 76, y + 28, 30, (2 - k) < st)); y += 104;
- // رمز الموقع (QR): https://iqrawarq.com
- { const Q = '1fccc7f,1052841,175c55d,175bb5d,174b85d,1044d41,1fd557f,19400,1055fce,636ebe,15cf66b,10226d9,56be61,14bc3a2,15ef37b,111a52d,14ee3f4,19910,1fc2151,1045b11,17417f7,17446c3,174700d,1046771,1fdcd49'.split(','), n = 25, m = 5, z = n * m, qx = 118, qy = 1052;
-  x.fillStyle = '#fffdf7'; x.beginPath(); x.roundRect ? x.roundRect(qx - 20, qy - 20, z + 40, z + 40, 14) : x.rect(qx - 20, qy - 20, z + 40, z + 40); x.fill(); x.lineWidth = 2.5; x.strokeStyle = '#c9972f'; x.stroke();
-  x.fillStyle = '#0f4c3a'; Q.forEach((h, a) => { const b = parseInt(h, 16).toString(2).padStart(n, '0'); for (let k = 0; k < n; k++) if (b[k] === '1') x.fillRect(qx + k * m, qy + a * m, m, m); }); }
  x.fillStyle = '#8a7650'; x.font = '700 30px Plex'; x.fillText(new Date().toLocaleDateString('ar-OM', {year: 'numeric', month: 'long', day: 'numeric'}), W / 2, y);
  { const IC = [[ICON_GL, 'iqrawarq.com'], [ICON_WA, '+968 7554 2204'], [ICON_IG, '@iqrawarq1']];
   const ims = await Promise.all(IC.map(c => img('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c[0]))));
@@ -821,10 +817,24 @@ home();
 .op .k svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .kl text{fill:currentColor;font-family:Plex,sans-serif;font-weight:700}
 .op.t0 .kl,.op.t1 .kl,.op.ok .k .kl{color:#0f4c3a}.op.t2 .kl{color:#7a5c12}.op.t3 .kl{color:#fff}.op.no .k .kl{color:#a3392a}
-.op.t3.ok .k svg:first-child path,.op.t3.no .k svg:first-child path{fill:#fff}</style><script>(()=>{const n=document.getElementById('nm');if(!n)return;n.maxLength=40;n.placeholder='اكتب الاسم كاملًا';
+.op.t3.ok .k svg:first-child path,.op.t3.no .k svg:first-child path{fill:#fff}
+.mname{line-height:1.45!important;padding:0 6px .28em!important}.mtxt{padding-bottom:.2em}
+.iwqr{display:flex!important;align-items:center;justify-content:center;gap:16px;margin:16px auto 4px;padding:12px 16px;max-width:440px;background:#fffaf0;border:2px solid #e6c97a;border-radius:20px;text-decoration:none!important;color:#0f4c3a}
+.iwqr canvas{width:104px;height:104px;flex:none;border-radius:10px}.iwqr b{display:block;font:700 18px/1.5 Plex,sans-serif;color:#0f4c3a}.iwqr small{display:block;font:500 14px/1.7 Plex,sans-serif;color:#6b5a30}</style><script>(()=>{const n=document.getElementById('nm');if(!n)return;n.maxLength=40;n.placeholder='اكتب الاسم كاملًا';
 const fit=()=>{let f=18;n.style.setProperty('font-size',f+'px','important');while(f>12&&n.scrollWidth>n.clientWidth){f-=.5;n.style.setProperty('font-size',f+'px','important')}};
 n.addEventListener('input',fit);document.addEventListener('click',()=>setTimeout(fit,0));addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit();
 const K={'أ':[22,30.87],'ب':[21.9,23.98],'ج':[21.51,23.82],'د':[22.04,29.19]};
 const mid=()=>document.querySelectorAll('.op .k b').forEach(b=>{const t=b.textContent.trim(),p=K[t];if(p)b.outerHTML='<svg class="kl" viewBox="0 0 44 44"><text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" font-size="19">'+t+'</text></svg>'});
-new MutationObserver(mid).observe(document.body,{childList:true,subtree:true});mid()})();</script>
+new MutationObserver(mid).observe(document.body,{childList:true,subtree:true});mid()})();
+(()=>{const Q='1fccc7f,1052841,175c55d,175bb5d,174b85d,1044d41,1fd557f,19400,1055fce,636ebe,15cf66b,10226d9,56be61,14bc3a2,15ef37b,111a52d,14ee3f4,19910,1fc2151,1045b11,17417f7,17446c3,174700d,1046771,1fdcd49'.split(',').map(h=>parseInt(h,16).toString(2).padStart(25,'0'));
+const qr=(x,l,t,m)=>{x.fillStyle='#0f4c3a';Q.forEach((r,a)=>{for(let k=0;k<25;k++)if(r[k]==='1')x.fillRect(l+k*m,t+a*m,m,m)})};
+const P=CanvasRenderingContext2D.prototype,F=P.fillText,D=P.drawImage,B=HTMLCanvasElement.prototype.toBlob,M=c=>c.width===1080&&c.height===1350;
+P.fillText=function(t,x,y,w){if(M(this.canvas)&&String(t).includes('  —  ')){const f=this.font;let s=parseFloat(f.match(/([\d.]+)px/)[1]);while(s>20&&this.measureText(t).width>470){s-=1;this.font=f.replace(/[\d.]+px/,s+'px')}F.call(this,t,x,y);this.font=f;return}return w===undefined?F.call(this,t,x,y):F.call(this,t,x,y,w)};
+P.drawImage=function(...a){if(M(this.canvas)&&a[3]===500&&a[2]===322)a[2]=352;return D.apply(this,a)};
+HTMLCanvasElement.prototype.toBlob=function(...a){if(M(this)){const x=this.getContext('2d');x.save();x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
+const box=(l,t,w,h)=>{x.beginPath();x.roundRect?x.roundRect(l,t,w,h,16):x.rect(l,t,w,h);x.fillStyle='#fffdf7';x.fill();x.lineWidth=2.5;x.strokeStyle='#c9972f';x.stroke()};
+box(72,1004,203,203);qr(x,86,1018,7);x.fillStyle='#7a5c12';x.font='700 26px Plex';F.call(x,'امسح الرمز',173.5,988);
+box(805,1004,203,203);x.fillStyle='#7a5c12';F.call(x,'في موقعنا',906.5,988);x.fillStyle='#0f4c3a';x.font='700 25px Plex';['المصحف المعلّم','ملفات مجانية','أسئلة وتحدّيات','حصص ودورات'].forEach((t,k)=>F.call(x,t,906.5,1048+k*43));x.restore()}return B.apply(this,a)};
+const add=()=>{const r=document.getElementById('resCard');if(!r||!r.firstElementChild||r.querySelector('.iwqr'))return;const a=document.createElement('a');a.className='iwqr';a.href='https://iqrawarq.com';a.target='_blank';a.rel='noopener';a.innerHTML='<canvas width="232" height="232" role="img" aria-label="رمز موقع اقرأ وارق"></canvas><span><b>امسح الرمز وزُر موقعنا</b><small>المصحف المعلّم، ملفات مجانية، أسئلة وتحدّيات، حصص ودورات</small></span>';const x=a.firstChild.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,232,232);qr(x,16,16,8);const w=r.querySelector('.rwrap');w?w.after(a):r.append(a)};
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();</script>
 </body></html>
