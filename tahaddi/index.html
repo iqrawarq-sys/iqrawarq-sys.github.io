@@ -809,4 +809,22 @@ home();
  };
 })();
 </script>
+<style id="iw-ui">/* اسم البطل كاملًا */
+.lv.nm{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;max-width:560px;margin-inline:auto!important}
+.lv.nm .rsl{text-align:center;margin:0!important}
+#nm{width:100%!important;max-width:none!important;flex:none!important;min-height:50px;line-height:2!important;text-align:center;padding:2px 12px!important;box-sizing:border-box}
+.nmc{justify-content:center;max-width:100%}.nmc:empty{display:none}.nmchip{max-width:100%}.nmb{min-width:0;overflow-wrap:anywhere}
+.mname{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:100%;padding:0 6px;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+#quiz .bar{flex-wrap:wrap;row-gap:6px;margin-bottom:12px}#quiz .bar h2{flex:1 0 100%;text-align:center;line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
+@media (max-width:760px){#quiz .bar h2{font-size:19px!important}#quiz .dots{justify-content:flex-start}}
+/* توسيط الحروف داخل الأشكال */
+.op .k svg{position:absolute;inset:0;width:100%!important;height:100%!important}
+.kl text{fill:currentColor;font-family:Plex,sans-serif;font-weight:700}
+.op.t0 .kl,.op.t1 .kl,.op.ok .k .kl{color:#0f4c3a}.op.t2 .kl{color:#7a5c12}.op.t3 .kl{color:#fff}.op.no .k .kl{color:#a3392a}
+.op.t3.ok .k svg:first-child path,.op.t3.no .k svg:first-child path{fill:#fff}</style><script>(()=>{const n=document.getElementById('nm');if(!n)return;n.maxLength=40;n.placeholder='اكتب الاسم كاملًا';
+const fit=()=>{let f=18;n.style.setProperty('font-size',f+'px','important');while(f>12&&n.scrollWidth>n.clientWidth){f-=.5;n.style.setProperty('font-size',f+'px','important')}};
+n.addEventListener('input',fit);document.addEventListener('click',()=>setTimeout(fit,0));addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit();
+const K={'أ':[22,30.87],'ب':[21.9,23.98],'ج':[21.51,23.82],'د':[22.04,29.19]};
+const mid=()=>document.querySelectorAll('.op .k b').forEach(b=>{const t=b.textContent.trim(),p=K[t];if(p)b.outerHTML='<svg class="kl" viewBox="0 0 44 44"><text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" font-size="19">'+t+'</text></svg>'});
+new MutationObserver(mid).observe(document.body,{childList:true,subtree:true});mid()})();</script>
 </body></html>
