@@ -215,7 +215,13 @@ body{background-color:#f6efe0;background-image:url("data:image/svg+xml,%3Csvg xm
 .icol{text-align:center;max-width:520px}
 .rlbl{display:inline-block;background:var(--gp);border:1.5px solid var(--goldl);color:var(--gold);font-weight:700;border-radius:20px;padding:0 16px;font-size:15px}
 .icol .stars svg{width:62px;height:62px}
-.icol .big{font-size:56px}
+.icol .big{font-size:56px}.big .cnt{display:inline-block}
+/* ظهور أجزاء النتيجة بالتتابع، بفارق ٨٠ مللي ثانية */
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#resCard .icol>*,#resCard .iwqr,#resCard>.promo{animation:rin .4s ease-out backwards}
+#resCard .icol>:nth-child(2){animation-delay:80ms}#resCard .icol>:nth-child(3){animation-delay:160ms}#resCard .icol>:nth-child(4){animation-delay:240ms}#resCard .icol>:nth-child(5){animation-delay:320ms}#resCard .icol>:nth-child(6){animation-delay:400ms}
+#resCard .iwqr{animation-delay:480ms}#resCard>.promo{animation-delay:560ms}
+@media (prefers-reduced-motion:reduce){#result *{animation:none!important}.burst{display:none}}
 @media (max-width:760px){.rwrap{flex-direction:column;gap:6px}.medal{width:230px}}
 .slot .v{flex:1}
 .slot .fix{flex:none;background:#a3392a;color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:2px 12px;white-space:nowrap}
@@ -698,7 +704,7 @@ function result(){
   <div class="mcol">${medalSVG()}${hero ? `<div class="mname">${hero}</div>` : ''}<div class="mtxt">أحسنت، بارك الله فيك</div>${st >= 2 ? `<div class="mdl"><button class="mbtn" id="dlMedal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>تنزيل الميدالية</button>${navigator.canShare ? `<button class="mbtn" id="shMedal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>مشاركة</button>` : ''}</div>` : ''}</div>
   <div class="icol"><div class="rlbl">نتيجة التحدّي</div><h2>${cur.name}</h2>
    <div class="stars">${[0,1,2].map(k => star(k < st)).join('')}</div>
-   <div class="big">${AR(score)} / ${AR(qs.length)}</div>
+   <div class="big"><span class="cnt">${AR(score)}</span> / ${AR(qs.length)}</div>
    <p>${st === 3 ? 'ممتاز! جعلك الله من أهل القرآن، وزادك رفعة.' : st === 2 ? 'أحسنت! راجع ما فاتك وستصل إلى النجوم الثلاث.' : 'بداية طيبة، كرّر المحاولة بعد مراجعة السورة مع معلّمك.'}</p>
    <div class="acts"><button class="btn gold" id="again">أعِد التحدّي</button><button class="btn ghost" id="other">اختر جولة أخرى</button></div></div>
  </div>`;
@@ -706,7 +712,15 @@ function result(){
  if (MODE === 'free') $('resCard').insertAdjacentHTML('beforeend', $('promo').outerHTML.replace('id="promo"', 'class2="r"'));
  if ($('dlMedal')) $('dlMedal').onclick = () => medalPNG(st).then(b => { const u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = `ميدالية اقرأ وارق${hero ? ' - ' + hero : ''}.png`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); });
  if ($('shMedal')) $('shMedal').onclick = () => medalPNG(st).then(b => { const f = new File([b], 'medal-iqrawarq.png', {type: 'image/png'}); if (navigator.canShare({files: [f]})) navigator.share({files: [f], title: 'ميدالية اقرأ وارق'}).catch(() => {}); else toast('المشاركة غير متاحة في هذا المتصفح، استعمل «تنزيل الميدالية»'); });
- show('result'); sResult(st); burst(); setTimeout(burst, 300); if (st >= 2) setTimeout(burst, 650);
+ show('result'); countUp($('resCard').querySelector('.big .cnt'), score); sResult(st); burst(); setTimeout(burst, 300); if (st >= 2) setTimeout(burst, 650);
+}
+
+// عدّاد الدرجة: من صفر إلى الدرجة خلال ثانية (ease-out)، يبدأ مع ظهور سطر الدرجة. الدرجة الصحيحة مكتوبة أصلًا، والحركة عرضٌ فقط
+function countUp(el, n){
+ if (!el || n < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const t = el.firstChild, t0 = performance.now() + 240; el.style.minWidth = el.getBoundingClientRect().width + 'px'; t.data = AR(0);
+ const step = now => { const p = Math.min(1, Math.max(0, now - t0) / 1000); t.data = AR(Math.round(n * (1 - (1 - p) ** 2))); if (p < 1) requestAnimationFrame(step); else el.style.minWidth = ''; };
+ requestAnimationFrame(step);
 }
 
 function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
