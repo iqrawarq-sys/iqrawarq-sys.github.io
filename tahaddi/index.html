@@ -871,5 +871,66 @@ box(72,1004,203,203);qr(x,86,1018,7);x.fillStyle='#7a5c12';x.font='700 26px Plex
 box(805,1004,203,203);x.fillStyle='#7a5c12';F.call(x,'في موقعنا',906.5,988);x.fillStyle='#0f4c3a';x.font='700 25px Plex';['المصحف المعلّم','ملفات مجانية','أسئلة وتحدّيات','حصص ودورات'].forEach((t,k)=>F.call(x,t,906.5,1048+k*43));x.restore()}return B.apply(this,a)};
 const add=()=>{const r=document.getElementById('resCard');if(!r||!r.firstElementChild||r.querySelector('.iwqr'))return;const a=document.createElement('a');a.className='iwqr';a.href='https://iqrawarq.com';a.target='_blank';a.rel='noopener';a.innerHTML='<canvas width="232" height="232" role="img" aria-label="رمز موقع اقرأ وارق"></canvas><span><b>امسح الرمز وزُر موقعنا</b><small>المصحف المعلّم، ملفات مجانية، أسئلة وتحدّيات، حصص ودورات</small></span>';const x=a.firstChild.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,232,232);qr(x,16,16,8);const w=r.querySelector('.rwrap');w?w.after(a):r.append(a)};
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();</script>
+<style id="iw-timer">/* مؤقّت الإجابة */
+.tring{position:relative;display:inline-grid;place-items:center;width:50px;height:50px;vertical-align:middle;margin-inline-end:7px}
+.tring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg) scaleY(-1)}
+.tring circle{fill:none;stroke-width:4;stroke:#eadfc2}
+.tring .tv{stroke:#c9972f;stroke-linecap:round;stroke-dasharray:100;transition:stroke .8s}
+.tring b{position:relative;font:700 20px/1 Plex,sans-serif;color:#0f4c3a}
+.tring.few .tv{stroke:#b84a33}
+.tring.win .tv{stroke:#1d6b52;transition:stroke-dashoffset .6s ease-out,stroke .3s}
+.tring.end .tv{opacity:0}
+.meta .qno{display:inline-flex;align-items:center}
+.fb.late{background:#fdf3d8;border:2.5px solid #c9972f;color:#1c2a24}
+.fb.late .fi{background:#c9972f;color:#2b2108}.fb.late .fi svg{width:28px;height:28px}
+.fb.late .ayi{color:#0f4c3a;background:none}
+.dots i.late{background:#e0b44c}
+.lv.tm{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px auto}
+.lv.tm .chip{min-height:44px}
+.lv.tm small{flex:1 0 100%;text-align:center;font:500 14px/1.7 Plex,sans-serif;color:#5b5641}
+.tline{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto;font:700 17px/1.6 Plex,sans-serif;color:#0f4c3a}
+.tline svg{width:22px;height:22px;flex:none}
+@media (prefers-reduced-motion:reduce){.tring .tv{transition:none!important}}
+</style><script>(()=>{
+if([typeof render,typeof finish,typeof result,typeof dots,typeof next,typeof AR].some(t=>t!=='function')||!document.getElementById('nmChips'))return;
+const $$=id=>document.getElementById(id),W=window,CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>';
+let on=true;try{on=localStorage.getItem('iw_tm')!=='0'}catch(e){}
+let run=0,T=null,timed=0,inTime=0;
+/* اختيار المؤقّت في الصفحة الرئيسية */
+const row=document.createElement('div');row.className='lv tm';
+document.querySelector('.lv.nm').before(row);
+const ui=()=>{row.innerHTML='<span class="rsl">مؤقّت الإجابة:</span><button type="button" class="chip '+(on?'on':'')+'" aria-pressed="'+on+'">مع المؤقّت</button><button type="button" class="chip '+(on?'':'on')+'" aria-pressed="'+!on+'">دون مؤقّت</button><small>'+(on?'الأسئلة السهلة بلا وقت، والمؤقّت لما فوقها':'خذ وقتك كاملًا في كل الأسئلة')+'</small>';
+ row.querySelectorAll('.chip').forEach((b,k)=>b.onclick=()=>{on=!k;try{localStorage.setItem('iw_tm',on?'1':'0')}catch(e){}ui()})};ui();
+/* الوقت بحسب طول السؤال ومستواه */
+const len=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.length};
+const limit=q=>{const n=len(q.text)+len(q.ayah)+(q.opts||q.items||[]).reduce((a,o)=>a+len(o),0);
+ return Math.min(60,Math.max(30,Math.ceil((20+(q.lvl>2?5:0)+n/10+(q.typ==='order'?20:0))/5)*5))};
+const stop=()=>{run++};
+const _render=W.render;W.render=function(){stop();_render();T=null;if(i===0){timed=0;inTime=0}
+ const q=qs[i];if(!on||q.lvl<2)return;
+ const box=document.querySelector('#card .qno');if(!box)return;
+ box.innerHTML='<span class="tring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="tv" cx="18" cy="18" r="15.9" pathLength="100" stroke-dashoffset="0"/></svg><b>'+AR(i+1)+'</b></span><span>من '+AR(qs.length)+'</span>';
+ box.setAttribute('aria-label','السؤال '+(i+1)+' من '+qs.length+'، وله وقت محدّد');
+ const ring=box.firstChild,arc=ring.querySelector('.tv'),me=run,max=limit(q)*1000;let used=0,last=performance.now();
+ T={ring,arc,max};timed++;
+ const tick=now=>{if(me!==run||answered||$$('quiz').classList.contains('hide'))return;
+  const d=Math.min(250,Math.max(0,now-last));last=now;
+  if(!(audio&&!audio.paused&&!audio.ended))used+=d; /* يتوقّف أثناء سماع الآية، وعند ترك الصفحة */
+  const p=Math.min(1,used/max);arc.setAttribute('stroke-dashoffset',(p*100).toFixed(2));
+  if(p>.78)ring.classList.add('few');
+  if(p>=1){late(q);return}requestAnimationFrame(tick)};
+ requestAnimationFrame(tick)};
+const _dots=W.dots;W.dots=function(){_dots();const d=$$('dots').children;results.forEach((r,k)=>{if(r==='late'&&d[k])d[k].classList.add('late')})};
+const _finish=W.finish;W.finish=function(ok,q){if(T){T.ring.classList.remove('few');if(ok){inTime++;T.ring.classList.add('win');T.arc.setAttribute('stroke-dashoffset','0')}}_finish(ok,q)};
+/* انتهى الوقت: تظهر الإجابة الصحيحة بهدوء، ثم ينتقل الطالب بنفسه */
+function late(q){answered=true;stopAudio();results[i]='late';W.dots();T.ring.classList.add('end');
+ if(q.typ==='order'){document.querySelectorAll('#slots .slot').forEach((s,k)=>{s.querySelector('.v').innerHTML=q.items[k];s.classList.add('ok')});document.querySelectorAll('#pool .op').forEach(b=>b.classList.add('used'));$$('pool').classList.add('done')}
+ else document.querySelectorAll('#opts .op').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.ans){x.classList.add('ok');x.querySelector('.mark').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#1d6b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'}else x.classList.add('dim')});
+ const f=$$('fb');f.className='fb show late';f.innerHTML='<span class="fi">'+CLK+'</span><div><b>انتهى الوقت، وهذه الإجابة الصحيحة</b><div>'+q.why+'</div><span class="src">'+q.src+'</span></div>';
+ const n=$$('nextBtn');n.disabled=false;n.textContent=i===qs.length-1?'النتيجة':'التالي';$$('resetBtn').style.visibility='hidden';
+ if(innerWidth<900){const at=i;clearTimeout(W._sc);W._sc=setTimeout(()=>{if(i===at)n.scrollIntoView({behavior:'smooth',block:'end'})},260)}}
+const _result=W.result;W.result=function(){stop();_result();const b=document.querySelector('#resCard .big');
+ if(b&&timed&&inTime)b.insertAdjacentHTML('afterend','<div class="tline">'+CLK+'<span>إجابات صحيحة في الوقت: '+AR(inTime)+' من '+AR(timed)+'</span></div>')};
+})();</script>
 <script data-goatcounter="https://iqrawarq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
