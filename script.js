@@ -18,4 +18,12 @@
   }
   window.addEventListener('hashchange', openTarget);
   openTarget();
+
+  // زر التشغيل الكبير فوق غلاف فيديو الهدف
+  document.querySelectorAll('.gp').forEach(function (b) {
+    var v = b.parentNode.querySelector('video');
+    v.controls = false; b.hidden = false;
+    v.addEventListener('play', function () { b.hidden = true; v.controls = true; });
+    b.addEventListener('click', function () { b.hidden = true; v.controls = true; v.play().catch(function () {}); v.focus({ preventScroll: true }); });
+  });
 })();
